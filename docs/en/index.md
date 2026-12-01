@@ -5,6 +5,8 @@ Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # La-Bail
 
+✌️ *That's La-Peace.*
+
 A WhatsApp Multi-Device library for Node.js. It speaks the WhatsApp Web protocol directly over a WebSocket — no browser, no Selenium, no headless Chrome.
 
 This fork tracks the WhatsApp Web bundle closely: the protobuf schema, the client revision, and the newer message types are kept in step with what the official client actually sends.

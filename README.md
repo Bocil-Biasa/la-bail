@@ -8,8 +8,9 @@ Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 <div align="center">
   <h1>💫 @nixzzy/la-bail</h1>
   <p><em>Library WhatsApp custom di atas Baileys — diperbaiki, dimodernkan, dan dilengkapi message builder bawaan.</em></p>
+  <p>✌️ <em>That's La-Peace — santai kirim pesan, aman di hati.</em></p>
 
-  <img src="https://files.catbox.moe/z913tc.jpg" width="400" alt="La-Bail Banner" />
+  <img src="./docs/assets/Thats_LaPeace.webp" width="400" alt="La-Peace Meme" />
   <br><br>
 
   <p>
