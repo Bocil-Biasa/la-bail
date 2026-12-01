@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Getting started
 
@@ -126,7 +126,7 @@ Use the international format without `+`, spaces, or symbols.
 ```js
 const code = await sock.requestPairingCode(
   '6281234567890',
-  'ELAINA01'
+  'LABAIL01'
 )
 
 console.log(code)

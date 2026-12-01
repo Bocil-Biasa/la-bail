@@ -1,7 +1,7 @@
 /**
  * La-Bail (LecyMD fork)
  * Customized & maintained by Nixzzy / Bocil-Biasa.
- * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Fork of @nixzzy/la-bail (Nixzzy), itself a fork of WhiskeySockets/Baileys.
  * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
  */
 import { test } from 'node:test';
@@ -265,14 +265,14 @@ test('social-preview', async () => {
 
     /** End cards are the tiles after the video. */
     {
-        const card = videoEndCard({ username: 'rexx', caption: 'Next', thumbnailUrl: 'https://t/1.jpg', profilePictureUrl: 'https://t/p.jpg' });
+        const card = videoEndCard({ username: 'nixzzy', caption: 'Next', thumbnailUrl: 'https://t/1.jpg', profilePictureUrl: 'https://t/p.jpg' });
         assert.deepEqual(card, {
-            username: 'rexx',
+            username: 'nixzzy',
             caption: 'Next',
             thumbnailImageUrl: 'https://t/1.jpg',
             profilePictureUrl: 'https://t/p.jpg'
         });
-        assert.deepEqual(videoEndCard({ username: 'rexx' }), { username: 'rexx' }, 'the rest is optional');
+        assert.deepEqual(videoEndCard({ username: 'nixzzy' }), { username: 'nixzzy' }, 'the rest is optional');
     }
 
     /** It all survives the encoder and reads back. */
@@ -285,7 +285,7 @@ test('social-preview', async () => {
                 videoCaption: 'Caption',
                 muted: true,
                 durationSeconds: 30,
-                endCards: [videoEndCard({ username: 'rexx', caption: 'Next' })]
+                endCards: [videoEndCard({ username: 'nixzzy', caption: 'Next' })]
             }
         }, withLink);
 
@@ -295,7 +295,7 @@ test('social-preview', async () => {
         const text = decoded.extendedTextMessage;
         assert.equal(text.linkPreviewMetadata.socialMediaPostType, SocialMediaPostType.REEL);
         assert.equal(text.endCardTiles.length, 1);
-        assert.equal(text.endCardTiles[0].username, 'rexx');
+        assert.equal(text.endCardTiles[0].username, 'nixzzy');
 
         assert.deepEqual(readSocialPreview(decoded), {
             postType: SocialMediaPostType.REEL,
@@ -1151,7 +1151,7 @@ test('interactive-mixing', async () => {
 
     const content = await generateWAMessageContent({
         text: teks,
-        footer: 'Elaina',
+        footer: 'La-Bail',
         nativeFlow: [{ text: 'Menu', id: '.menu' }, { text: 'Situs', url: 'https://nixel.dev' }],
         bloksWidget: { type: 'im_a2ui', uuid: 'u-1', fallback: teks, data: '{"type":"info_card"}' }
     }, options);
@@ -1322,7 +1322,7 @@ test('airich-namespace', async () => {
 test('toolkit-image-source', async () => {
     const { Toolkit } = await import('../src/index.js');
     const bytes = Buffer.from(JPEG_320x200_BASE64, 'base64');
-    const file = join(tmpdir(), `elaina-toolkit-${Date.now()}.jpg`);
+    const file = join(tmpdir(), `la-bail-toolkit-${Date.now()}.jpg`);
     await fs.writeFile(file, bytes);
 
     try {

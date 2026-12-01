@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Examples
 
@@ -136,7 +136,7 @@ import { Button } from '@nixzzy/la-bail'
 
 async function sendMenu(sock, jid) {
   const menu = new Button(sock)
-    .setTitle('Elaina')
+    .setTitle('La-Bail')
     .setBody('What would you like to do?')
     .setFooter('La-Bail')
     .addReply('Ping', 'menu_ping')
@@ -200,7 +200,7 @@ sock.ev.on('connection.update', async ({ connection }) => {
 
   console.log('capabilities:', capabilities)
 
-  await sock.sendMessage(CHANNEL, { text: 'Update from Elaina 💜' })
+  await sock.sendMessage(CHANNEL, { text: 'Update from La-Bail 💜' })
 })
 ```
 

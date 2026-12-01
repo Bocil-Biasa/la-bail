@@ -1,7 +1,7 @@
 /**
  * La-Bail (LecyMD fork)
  * Customized & maintained by Nixzzy / Bocil-Biasa.
- * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Fork of @nixzzy/la-bail (Nixzzy), itself a fork of WhiskeySockets/Baileys.
  * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
  */
 
@@ -31,7 +31,7 @@ export * from './Voip/index.js';
 if (!global._laBailBannerLogged) {
     global._laBailBannerLogged = true;
     console.log(chalk.hex("#f472b6")(figlet.textSync('La-Bail', { font: 'Standard' })));
-    console.log(chalk.hex("#a78bfa")('  WhatsApp Multi-Device library — fork of Elaina-Baileys / Baileys'));
+    console.log(chalk.hex("#a78bfa")('  WhatsApp Multi-Device library — fork of WhiskeySockets/Baileys'));
     console.log(chalk.gray('  Customized by Nixzzy / Bocil-Biasa (c) 2026\n'));
 }
 

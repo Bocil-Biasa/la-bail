@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export const NATIVE_FLOW_NAMES = Object.freeze([
     'booking_confirmation',
     'order_details',

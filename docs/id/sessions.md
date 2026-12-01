@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Penyimpanan Sesi
 
@@ -131,7 +131,7 @@ import { useNekoDBAuth } from '@nixzzy/la-bail'
 const { state, saveCreds } = await useNekoDBAuth(db)
 ```
 
-Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke `baileys_elaina_auth`. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:
+Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke `baileys_la-bail_auth`. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:
 
 ```js
 const { state, saveCreds } = await useNekoDBAuth(db, 'my_sessions')

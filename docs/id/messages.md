@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Pesan
 
@@ -87,7 +87,7 @@ const decoded = jidDecode(jid)
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Halo dari Elaina 💜'
+  text: 'Halo dari La-Bail 💜'
 })
 ```
 
@@ -96,7 +96,7 @@ await sock.sendMessage(jid, {
 ```js
 await sock.sendMessage(jid, {
   image: { url: 'https://example.com/image.jpg' },
-  caption: 'Elaina Image'
+  caption: 'La-Bail Image'
 })
 ```
 
@@ -107,7 +107,7 @@ Media menerima `{ url }` untuk file remote atau path lokal, dan juga `Buffer` se
 ```js
 await sock.sendMessage(jid, {
   video: { url: 'https://example.com/video.mp4' },
-  caption: 'Elaina Video'
+  caption: 'La-Bail Video'
 })
 ```
 
@@ -192,7 +192,7 @@ await sock.sendMessage(jid, {
       title: 'La-Bail',
       body: 'Modern WhatsApp Multi-Device library',
       mediaType: 1,
-      thumbnailUrl: 'https://example.com/elaina.jpg',
+      thumbnailUrl: 'https://example.com/la-bail.jpg',
       sourceUrl: 'https://www.npmjs.com/package/@nixzzy/la-bail',
       renderLargerThumbnail: true,
       showAdAttribution: false

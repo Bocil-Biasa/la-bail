@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Newsletter
 
@@ -13,7 +13,7 @@ That distinction matters: most of the moderation and analytics methods below tak
 
 ```js
 const newsletter = await sock.newsletterCreate(
-  'Elaina Updates',
+  'La-Bail Updates',
   'Official update channel'
 )
 
@@ -21,8 +21,8 @@ console.log(newsletter)
 ```
 
 ```js
-await sock.newsletterUpdateName('123456789@newsletter', 'Elaina News')
-await sock.newsletterUpdateDescription('123456789@newsletter', 'Fresh updates from Elaina')
+await sock.newsletterUpdateName('123456789@newsletter', 'La-Bail News')
+await sock.newsletterUpdateDescription('123456789@newsletter', 'Fresh updates from La-Bail')
 await sock.newsletterUpdatePicture('123456789@newsletter', { url: 'https://example.com/channel.jpg' })
 await sock.newsletterRemovePicture('123456789@newsletter')
 ```
@@ -163,7 +163,7 @@ const list = await sock.newsletterDirectoryList({
   limit: 20
 })
 
-const found = await sock.newsletterDirectorySearch('elaina', { limit: 20 })
+const found = await sock.newsletterDirectorySearch('la-bail', { limit: 20 })
 const preview = await sock.newsletterDirectoryCategories({ categories: ['NEWS'], countryCode: 'ID' })
 ```
 

@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # Session storage
 
@@ -129,7 +129,7 @@ import { useNekoDBAuth } from '@nixzzy/la-bail'
 const { state, saveCreds } = await useNekoDBAuth(db)
 ```
 
-The first argument must be a connected NekoDB instance; the collection defaults to `baileys_elaina_auth`. Pass a second argument to keep several sessions in one database:
+The first argument must be a connected NekoDB instance; the collection defaults to `baileys_la-bail_auth`. Pass a second argument to keep several sessions in one database:
 
 ```js
 const { state, saveCreds } = await useNekoDBAuth(db, 'my_sessions')

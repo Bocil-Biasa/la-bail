@@ -6,7 +6,7 @@ JID grup berakhiran `@g.us`. Peserta dialamati dengan JID pengguna — yang pada
 
 ```js
 const group = await sock.groupCreate(
-  'Elaina Community',
+  'La-Bail Community',
   [
     '6281234567890@s.whatsapp.net',
     '6289876543210@s.whatsapp.net'
@@ -37,7 +37,7 @@ Method ini menerima array, jadi gabungkan perubahan dalam satu panggilan daripad
 ## Metadata dan pengaturan
 
 ```js
-await sock.groupUpdateDescription(groupJid, 'Selamat datang di Elaina Community 💜')
+await sock.groupUpdateDescription(groupJid, 'Selamat datang di La-Bail Community 💜')
 ```
 
 Socket juga menyediakan metadata grup, ubah subjek, pengaturan, kode undangan, dan penanganan permintaan bergabung. Daftar lengkapnya ada di bagian **Groups** pada [Referensi API](./api.html#group).
@@ -47,7 +47,7 @@ Socket juga menyediakan metadata grup, ubah subjek, pengaturan, kode undangan, d
 Komunitas adalah grup yang berisi grup lain. Method-nya terpisah, semuanya berawalan `community`:
 
 ```js
-const community = await sock.communityCreate('Elaina Community', 'Deskripsi')
+const community = await sock.communityCreate('La-Bail Community', 'Deskripsi')
 
 await sock.communityLinkGroup(groupJid, parentCommunityJid)
 await sock.communityUnlinkGroup(groupJid, parentCommunityJid)

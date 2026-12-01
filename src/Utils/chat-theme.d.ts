@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export const CHAT_THEME_COLOR_PRESETS: Readonly<Record<string, string>>;
 export const CHAT_THEME_PRESETS: Readonly<Record<string, string>>;
 export const CHAT_BUBBLE_PRESETS: Readonly<Record<string, string>>;

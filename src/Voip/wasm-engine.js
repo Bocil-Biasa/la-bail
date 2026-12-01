@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import * as vm from 'node:vm';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -245,7 +245,7 @@ export class WasmEngine {
             ...config,
             storageDir: config.storageDir
                 ? (path.isAbsolute(config.storageDir) ? config.storageDir : path.resolve(process.cwd(), config.storageDir))
-                : path.join(tmpdir(), "elaina-voip"),
+                : path.join(tmpdir(), "la-bail-voip"),
             wasmPath,
             resourcesPath: basePath,
             enableLogs: config.enableLogs ?? true,

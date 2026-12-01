@@ -65,7 +65,7 @@ Kode pairing kustom harus berisi tepat **8 karakter**. Lebih pendek atau lebih p
 ```js
 const code = await sock.requestPairingCode(
   '6281234567890',
-  'ELAINA01'
+  'LABAIL01'
 )
 
 console.log(code)

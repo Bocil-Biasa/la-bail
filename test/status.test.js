@@ -43,9 +43,9 @@ test('status-stickers', async () => {
         assert.equal(location.location.name, 'Jakarta');
         assert.deepEqual(location.polygonVertices[0], { x: STICKER_DEFAULT_AREA.x, y: STICKER_DEFAULT_AREA.y });
 
-        const channel = channelSticker({ jid: '120363000000000000@newsletter', name: 'Elaina' });
+        const channel = channelSticker({ jid: '120363000000000000@newsletter', name: 'La-Bail' });
         assert.equal(channel.newsletter.newsletterJid, '120363000000000000@newsletter');
-        assert.equal(channel.newsletter.newsletterName, 'Elaina');
+        assert.equal(channel.newsletter.newsletterName, 'La-Bail');
         assert.equal(channel.newsletter.serverMessageId, 0);
 
         const link = linkSticker({ url: 'https://example.com', title: 'Baca' });
@@ -123,7 +123,7 @@ test('status-stickers', async () => {
     {
         const stickers = normalizeStickers([
             locationSticker({ latitude: -6.2088, longitude: 106.8456, area: { x: 0.2, y: 0.3, width: 0.4, height: 0.2 } }),
-            channelSticker({ jid: '120363000000000000@newsletter', name: 'Elaina' }),
+            channelSticker({ jid: '120363000000000000@newsletter', name: 'La-Bail' }),
             musicSticker({ songId: '123', title: 'Lagu' })
         ]);
         const read = readStickers({ imageMessage: { interactiveAnnotations: stickers } });
@@ -132,7 +132,7 @@ test('status-stickers', async () => {
         assert.equal(read[0].location.degreesLatitude, -6.2088);
         assert.ok(Math.abs(read[0].area.width - 0.4) < 1e-9);
         assert.ok(Math.abs(read[0].area.height - 0.2) < 1e-9);
-        assert.equal(read[1].channel.newsletterName, 'Elaina');
+        assert.equal(read[1].channel.newsletterName, 'La-Bail');
         assert.equal(read[2].music.title, 'Lagu');
 
         assert.deepEqual(readStickers({ imageMessage: {} }), []);

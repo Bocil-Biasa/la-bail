@@ -181,7 +181,7 @@ test('named theme and bubble overrides use the available colorSchemeId field in 
 });
 
 test('wallpaper path string is normalized and can include a bubble', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'elaina-chat-theme-'));
+    const directory = await mkdtemp(join(tmpdir(), 'la-bail-chat-theme-'));
     const filePath = join(directory, 'wallpaper.jpg');
     const source = Buffer.from('wallpaper from a local path');
     await writeFile(filePath, source);
@@ -235,7 +235,7 @@ test('wallpaper URL string is fetched instead of passed as a raw string to getSt
 });
 
 test('GIF and MP4 wallpapers are converted to a JPEG frame before encryption', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'elaina-wallpaper-ffmpeg-'));
+    const directory = await mkdtemp(join(tmpdir(), 'la-bail-wallpaper-ffmpeg-'));
     const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0xff, 0xd9]);
     const ffmpegPath = join(directory, 'ffmpeg');
     await writeFile(ffmpegPath, `#!${process.execPath}\nprocess.stdout.write(Buffer.from(${JSON.stringify([...jpeg])}));\n`);
@@ -264,7 +264,7 @@ test('GIF and MP4 wallpapers are converted to a JPEG frame before encryption', a
 });
 
 test('GIF conversion reports a clean error when ffmpeg is unavailable', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'elaina-empty-path-'));
+    const directory = await mkdtemp(join(tmpdir(), 'la-bail-empty-path-'));
     const previousPath = process.env.PATH;
     process.env.PATH = directory;
     try {

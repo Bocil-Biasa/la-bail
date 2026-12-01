@@ -10,7 +10,7 @@ import { useSingleFileAuthState } from '../src/Utils/use-single-file-auth-state.
 import { useNekoDBAuth } from '../src/Utils/useNekoDBAuth.js';
 
 const withTempDir = async work => {
-    const dir = await mkdtemp(join(tmpdir(), 'elaina-auth-state-'));
+    const dir = await mkdtemp(join(tmpdir(), 'la-bail-auth-state-'));
     try {
         await work(dir);
     }

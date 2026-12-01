@@ -257,7 +257,7 @@ test('auth-state-sqlite', async () => {
         console.log('sqlite auth state tests skipped, better-sqlite3 is not installed');
     }
     else {
-        const dir = mkdtempSync(join(tmpdir(), 'elaina-sqlite-auth-'));
+        const dir = mkdtempSync(join(tmpdir(), 'la-bail-sqlite-auth-'));
         const dbPath = join(dir, 'session.db');
         try {
             const auth = await useSqliteAuthState({ dbPath });

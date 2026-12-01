@@ -1,7 +1,7 @@
 /**
  * La-Bail (LecyMD fork)
  * Customized & maintained by Nixzzy / Bocil-Biasa.
- * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Fork of @nixzzy/la-bail (Nixzzy), itself a fork of WhiskeySockets/Baileys.
  * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
  */
 /**
@@ -14,7 +14,7 @@
  * and scalable architecture for modern bot development.
  *
  * Runtime:
- * - Baileys: @rexxhayanasi/elaina-baileys
+ * - Baileys: @nixzzy/la-bail
  *
  * Created by Nixel
  * Contributors: ~ Ahmad tumbuh kembang

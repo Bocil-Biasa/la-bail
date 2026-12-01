@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { DEFAULT_CONNECTION_CONFIG } from '../Defaults/index.js';
 import { prepareModernMessageContent } from '../Utils/modern-messages.js';
 import { makeNewsletterStatusFetcher, makeNewsletterStatusUpdatesFetcher, makeNewsletterStatusReactionSender, makeNewsletterStatusRevokeSender, makeNewsletterStatusSender } from '../Utils/newsletter-status.js';
@@ -20,12 +20,12 @@ const makeWASocket = (config) => {
     sock.getNewsletterStatuses = makeNewsletterStatusFetcher(sock);
     sock.getNewsletterStatusUpdates = makeNewsletterStatusUpdatesFetcher(sock);
     if (newConfig.AnchorGuard) {
-        import('@rexxhayanasi/elaina-anchorguard')
+        import('@nixzzy/la-bail-anchorguard')
             .then(({ createAntiBugGuard }) => {
                 sock.anchorGuard = createAntiBugGuard(sock, { logger: sock.logger, ...(newConfig.AnchorGuardConfig || {}) });
             })
             .catch((error) => {
-                sock.logger?.warn?.({ error: error.message }, 'AnchorGuard diaktifkan tapi paket @rexxhayanasi/elaina-anchorguard belum terpasang. Jalankan: npm install @rexxhayanasi/elaina-anchorguard');
+                sock.logger?.warn?.({ error: error.message }, 'AnchorGuard diaktifkan tapi paket @nixzzy/la-bail-anchorguard belum terpasang. Jalankan: npm install @nixzzy/la-bail-anchorguard');
             });
     }
     return sock;

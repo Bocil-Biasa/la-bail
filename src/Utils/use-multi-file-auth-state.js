@@ -1,4 +1,4 @@
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { Mutex } from 'async-mutex';
 import { randomBytes } from 'crypto';
 import { chmod, mkdir, readFile, rename, stat, unlink, writeFile } from 'fs/promises';

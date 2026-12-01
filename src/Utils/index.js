@@ -1,10 +1,10 @@
 /**
  * La-Bail (LecyMD fork)
  * Customized & maintained by Nixzzy / Bocil-Biasa.
- * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Fork of @nixzzy/la-bail (Nixzzy), itself a fork of WhiskeySockets/Baileys.
  * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
  */
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 export * from './generics.js';
 export * from './decode-wa-message.js';
 export * from './messages.js';

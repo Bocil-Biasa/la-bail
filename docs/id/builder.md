@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # MessageBuilder
 
@@ -37,12 +37,12 @@ Semua builder menerima socket di constructor dan diakhiri `.send(jid)`. Pakai `.
 import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih salah satu di bawah.')
   .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Buka Website', 'https://example.com')
-  .addCopy('Salin Kode', 'ELAINA2026')
+  .addCopy('Salin Kode', 'LABAIL2026')
 
 await message.send(jid)
 ```
@@ -53,8 +53,8 @@ await message.send(jid)
 
 ```js
 const message = new Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/la-bail.jpg')
+  .setTitle('La-Bail')
   .setBody('Pesan interaktif dengan header gambar.')
   .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
@@ -103,7 +103,7 @@ List pilihan tunggal adalah `Button` dengan `addSelection`, lalu section dan row
 
 ```js
 const list = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih satu menu.')
   .setFooter('La-Bail')
   .addSelection('Buka Menu')
@@ -128,11 +128,11 @@ Row menempel ke section yang dideklarasikan di atasnya, jadi panggil `makeSectio
 import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('La-Bail')
   .setSubtitle('WhatsApp Bot')
   .setBody('Pilih tindakan.')
   .setFooter('La-Bail')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setThumbnail('https://example.com/la-bail.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
   .addReply('Tentang', 'about')
@@ -179,7 +179,7 @@ const card2 = await new Button(sock)
 
 const carousel = new Carousel(sock)
   .setBody('Pilih salah satu kartu di bawah.')
-  .setFooter('Elaina Carousel')
+  .setFooter('La-Bail Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)
@@ -198,10 +198,10 @@ await carousel.send(jid)
 import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Dibuat dengan AIRich')
   .addText('Halo! Ini respons kaya.')
-  .addCode('javascript', `console.log('Hello Elaina')`)
+  .addCode('javascript', `console.log('Hello La-Bail')`)
 
 await rich.send(jid)
 ```

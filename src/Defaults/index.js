@@ -1,10 +1,10 @@
 /**
  * La-Bail (LecyMD fork)
  * Customized & maintained by Nixzzy / Bocil-Biasa.
- * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Fork of @nixzzy/la-bail (Nixzzy), itself a fork of WhiskeySockets/Baileys.
  * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
  */
-/* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
+/* La-Bail maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { proto } from '../../WAProto/index.js';
 import { makeLibSignalRepository } from '../Signal/libsignal.js';
 import { Browsers } from '../Utils/browser-utils.js';
@@ -15,8 +15,8 @@ export const BIZ_BOT_SUPPORT_PAYLOAD = '{"version":1,"is_ai_message":true,"shoul
 export const DEFAULT_ORIGIN = 'https://web.whatsapp.com';
 export const CALL_VIDEO_PREFIX = 'https://call.whatsapp.com/video/';
 export const CALL_AUDIO_PREFIX = 'https://call.whatsapp.com/voice/';
-export const DONATE_URL = 'https://www.npmjs.com/package/@rexxhayanasi/elaina-baileys';
-export const LIBRARY_NAME = 'rexxhayanasi/elaina-baileys';
+export const DONATE_URL = 'https://www.npmjs.com/package/@nixzzy/la-bail';
+export const LIBRARY_NAME = 'Bocil-Biasa/la-bail';
 export const DEF_CALLBACK_PREFIX = 'CB:';
 export const DEF_TAG_PREFIX = 'TAG:';
 export const PHONE_CONNECTION_CB = 'CB:Pong';
@@ -68,7 +68,7 @@ export const DEFAULT_CONNECTION_CONFIG = {
     waWebSocketUrl: 'wss://web.whatsapp.com/ws/chat',
     connectTimeoutMs: 20000,
     keepAliveIntervalMs: 15000,
-    logger: logger.child({ class: 'elaina' }),
+    logger: logger.child({ class: 'la-bail' }),
     emitOwnEvents: true,
     AnchorGuard: false,
     AnchorGuardConfig: {},

@@ -1,4 +1,4 @@
-# Panduan agen: update WhatsApp Web untuk Elaina Baileys
+# Panduan agen: update WhatsApp Web untuk La-Bail
 
 File ini adalah instruksi kerja untuk agen AI (ChatGPT Codex, Claude Code, atau
 sejenisnya) yang diminta memeriksa dan menerapkan update WhatsApp Web ke fork
@@ -46,8 +46,8 @@ Langgar salah satu dari ini dan hasil kerjamu tidak bisa dipakai.
 7. **Identitas commit** harus milik pemilik repo, bukan milik agen:
    ```
    git -c commit.gpgsign=false \
-       -c user.name="RexxHayanasi Pengen S.Kom" \
-       -c user.email="150516773+rexxzyid@users.noreply.github.com" \
+       -c user.name="Nixzzy Pengen S.Kom" \
+       -c user.email="150516773+nixzzyzyid@users.noreply.github.com" \
        commit -am "<pesan>"
    ```
    Tanpa trailer `Co-Authored-By`, tanpa menyebut model atau alat apa pun di

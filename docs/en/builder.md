@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # MessageBuilder
 
@@ -37,12 +37,12 @@ Every builder takes the socket in its constructor and ends with `.send(jid)`. Us
 import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Choose an option below.')
   .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Open Website', 'https://example.com')
-  .addCopy('Copy Code', 'ELAINA2026')
+  .addCopy('Copy Code', 'LABAIL2026')
 
 await message.send(jid)
 ```
@@ -53,8 +53,8 @@ await message.send(jid)
 
 ```js
 const message = new Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/la-bail.jpg')
+  .setTitle('La-Bail')
   .setBody('Interactive message with image header.')
   .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
@@ -103,7 +103,7 @@ A single-select list is a `Button` with `addSelection`, then sections and rows:
 
 ```js
 const list = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Select one menu.')
   .setFooter('La-Bail')
   .addSelection('Open Menu')
@@ -128,11 +128,11 @@ Rows attach to the section declared above them, so call `makeSection` before the
 import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('La-Bail')
   .setSubtitle('WhatsApp Bot')
   .setBody('Choose an action.')
   .setFooter('La-Bail')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setThumbnail('https://example.com/la-bail.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
   .addReply('About', 'about')
@@ -179,7 +179,7 @@ const card2 = await new Button(sock)
 
 const carousel = new Carousel(sock)
   .setBody('Choose one of the cards below.')
-  .setFooter('Elaina Carousel')
+  .setFooter('La-Bail Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)
@@ -198,10 +198,10 @@ await carousel.send(jid)
 import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Generated with AIRich')
   .addText('Hello! This is a rich response.')
-  .addCode('javascript', `console.log('Hello Elaina')`)
+  .addCode('javascript', `console.log('Hello La-Bail')`)
 
 await rich.send(jid)
 ```

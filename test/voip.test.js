@@ -744,7 +744,7 @@ test('voip-worker-boot', async () => {
      */
     const bootWorker = () => new Promise((resolve, reject) => {
         const worker = new Worker(new URL('../src/Voip/worker-bootstrap.js', import.meta.url), {
-            workerData: { storageDir: '/tmp/elaina-voip-test', resourcesPath: '/nonexistent' },
+            workerData: { storageDir: '/tmp/la-bail-voip-test', resourcesPath: '/nonexistent' },
             stdout: true,
             stderr: true
         });
@@ -842,13 +842,13 @@ test('voice-recognition', async () => {
         }
     });
 
-    assert.equal(normalizeVoiceText('Hai, Elaina-Baileys!'), 'hai elaina baileys');
-    assert.equal(matchVoiceWakePhrase('Hai Elaina Baileys tolong buka menu', ['hai elaina-baileys'])?.phrase, 'hai elaina-baileys');
-    assert.equal(removeVoiceWakePhrase('Hai Elaina Baileys tolong buka menu', 'hai elaina-baileys'), 'tolong buka menu');
+    assert.equal(normalizeVoiceText('Hai, La-Bail!'), 'hai la-bail');
+    assert.equal(matchVoiceWakePhrase('Hai La-Bail tolong buka menu', ['hai la-bail'])?.phrase, 'hai la-bail');
+    assert.equal(removeVoiceWakePhrase('Hai La-Bail tolong buka menu', 'hai la-bail'), 'tolong buka menu');
 
     const wake = makeHarness({
-        transcript: 'Hai Elaina Baileys, tolong buka menu',
-        getWakePhrases: async ({ senderJid }) => senderJid === USER ? ['hai elaina-baileys'] : []
+        transcript: 'Hai La-Bail, tolong buka menu',
+        getWakePhrases: async ({ senderJid }) => senderJid === USER ? ['hai la-bail'] : []
     });
     await wake.dispatch(message());
     assert.equal(wake.emitted.filter(event => event.name === 'voice.transcription').length, 1);
@@ -869,16 +869,16 @@ test('voice-recognition', async () => {
     assert.equal(quoted.emitted.find(event => event.name === 'voice.command').data.activation, 'quoted');
     assert.equal(quoted.emitted.find(event => event.name === 'voice.command').data.commandText, 'tolong buka menu');
 
-    const ignored = makeHarness({ transcript: 'Besok kita pergi jam tujuh', wakePhrases: ['hai elaina'] });
+    const ignored = makeHarness({ transcript: 'Besok kita pergi jam tujuh', wakePhrases: ['hai la-bail'] });
     await ignored.dispatch(message());
     assert.equal(ignored.emitted.filter(event => event.name === 'voice.transcription').length, 1);
     assert.equal(ignored.emitted.filter(event => event.name === 'voice.command').length, 0);
 
-    const notPtt = makeHarness({ transcript: 'Hai Elaina buka menu', wakePhrases: ['hai elaina'] });
+    const notPtt = makeHarness({ transcript: 'Hai La-Bail buka menu', wakePhrases: ['hai la-bail'] });
     await notPtt.dispatch(message({ ptt: false }));
     assert.equal(notPtt.emitted.length, 0);
 
-    const tooLong = makeHarness({ transcript: 'Hai Elaina buka menu', wakePhrases: ['hai elaina'], maxDuration: 5 });
+    const tooLong = makeHarness({ transcript: 'Hai La-Bail buka menu', wakePhrases: ['hai la-bail'], maxDuration: 5 });
     await tooLong.dispatch(message({ seconds: 8 }));
     assert.equal(tooLong.emitted.length, 0);
 });

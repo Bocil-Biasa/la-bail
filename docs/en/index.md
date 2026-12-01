@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 # La-Bail
 
@@ -61,6 +61,6 @@ Read that file before shipping anything that depends on the newer channel APIs.
 
 ## Licence and credit
 
-La-Bail is an actively maintained WhatsApp Multi-Device library for Node.js, forked from `@rexxhayanasi/elaina-baileys` which is a fork of `WhiskeySockets/Baileys`. Upstream notices and MIT license are preserved in `LICENSE` and `NOTICE.md`, and developer credits are listed in the repository README.
+La-Bail is an actively maintained WhatsApp Multi-Device library for Node.js, forked from `@nixzzy/la-bail` which is a fork of `WhiskeySockets/Baileys`. Upstream notices and MIT license are preserved in `LICENSE` and `NOTICE.md`, and developer credits are listed in the repository README.
 
 - [Moderation metadata hooks](../moderation-hooks.md) — available metadata fields and protocol limitations

@@ -1,7 +1,7 @@
 <!--
 La-Bail (LecyMD fork)
 Customized & maintained by Nixzzy / Bocil-Biasa.
-Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa.
 -->
 
 
@@ -9,7 +9,7 @@ Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
   <h1>💫 @nixzzy/la-bail</h1>
   <p><em>Library WhatsApp custom di atas Baileys — diperbaiki, dimodernkan, dan dilengkapi message builder bawaan.</em></p>
 
-  <img src="https://files.catbox.moe/z913tc.jpg" width="400" alt="Elaina Baileys Banner" />
+  <img src="https://files.catbox.moe/z913tc.jpg" width="400" alt="La-Bail Banner" />
   <br><br>
 
   <p>
@@ -485,7 +485,7 @@ Semua yang diterima `makeWASocket`, beserta bawaannya:
 | `getMessage` | `async () => undefined` | sediakan pesan lama supaya socket bisa menjawab permintaan ulang |
 | `cachedGroupMetadata` | `async () => undefined` | pakai ulang cache metadata grup milikmu sendiri |
 | `emitOwnEvents` | `true` | pancarkan event untuk tindakan yang dilakukan perangkat ini |
-| `AnchorGuard` | `false` | aktifkan proteksi anti-crash/anti-ban lewat paket `@rexxhayanasi/elaina-anchorguard` |
+| `AnchorGuard` | `false` | aktifkan proteksi anti-crash/anti-ban lewat paket `@nixzzy/la-bail-anchorguard` |
 | `AnchorGuardConfig` | `{}` | opsi yang diteruskan ke AnchorGuard (lihat di bawah) |
 | `fireInitQueries` | `true` | jalankan kueri awal (props, blocklist, privasi) |
 | `generateHighQualityLinkPreview` | `true` | ambil thumbnail link preview yang lebih besar |
@@ -509,10 +509,10 @@ Semua yang diterima `makeWASocket`, beserta bawaannya:
 
 ### AnchorGuard (anti-crash / anti-ban)
 
-Proteksi anti force-close dan anti spam-add tidak dibundel di dalam library; ia hidup sebagai paket terpisah [`@rexxhayanasi/elaina-anchorguard`](https://github.com/rexxzyid/Elaina-AnchorGuard). Pasang lalu aktifkan lewat toggle:
+Proteksi anti force-close dan anti spam-add tidak dibundel di dalam library; ia hidup sebagai paket terpisah [`@nixzzy/la-bail-anchorguard`](https://github.com/nixzzyzyid/La-Bail-AnchorGuard). Pasang lalu aktifkan lewat toggle:
 
 ```bash
-npm install @rexxhayanasi/elaina-anchorguard
+npm install @nixzzy/la-bail-anchorguard
 ```
 
 ```js
@@ -664,7 +664,7 @@ import { useNekoDBAuth } from '@nixzzy/la-bail'
 const { state, saveCreds } = await useNekoDBAuth(db)
 ```
 
-Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke `baileys_elaina_auth`. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:
+Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke `baileys_la-bail_auth`. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:
 
 ```js
 const { state, saveCreds } = await useNekoDBAuth(db, 'my_sessions')
@@ -783,7 +783,7 @@ Kode pairing kustom harus berisi tepat **8 karakter**.
 ```js
 const code = await sock.requestPairingCode(
   '6281234567890',
-  'ELAINA01'
+  'LABAIL01'
 )
 
 console.log(code)
@@ -969,7 +969,7 @@ console.log(decoded)
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Salam dari Elaina 💜'
+  text: 'Salam dari La-Bail 💜'
 })
 ```
 
@@ -1039,7 +1039,7 @@ await sock.sendMessage(jid, {
 ```js
 await sock.sendMessage(jid, {
   image: { url: 'https://example.com/image.jpg' },
-  caption: 'Gambar Elaina'
+  caption: 'Gambar La-Bail'
 })
 ```
 
@@ -1048,7 +1048,7 @@ await sock.sendMessage(jid, {
 ```js
 await sock.sendMessage(jid, {
   video: { url: 'https://example.com/video.mp4' },
-  caption: 'Video Elaina'
+  caption: 'Video La-Bail'
 })
 ```
 
@@ -1122,8 +1122,8 @@ Setiap sakelar yang ditampilkan WhatsApp di composer polling-nya sendiri tersedi
   poll: {
     name: 'Yang mana yang enak?',
     values: [
-  { name: 'Nasi Padang', image: { url: global.elaina } },
-  { name: 'Nasi Goreng', image: { url: global.elaina } }
+  { name: 'Nasi Padang', image: { url: global.la-bail } },
+  { name: 'Nasi Goreng', image: { url: global.la-bail } }
 ],
     selectableCount: 1,
     hideVoter: true,
@@ -1157,13 +1157,13 @@ Dengan kata lain, Web hanya menerima polling foto di dalam channel, jadi polling
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Elaina Baileys',
+  text: 'La-Bail',
   contextInfo: {
     externalAdReply: {
-      title: 'Elaina Baileys',
+      title: 'La-Bail',
       body: 'Library WhatsApp Multi-Device modern',
       mediaType: 1,
-      thumbnailUrl: 'https://example.com/elaina.jpg',
+      thumbnailUrl: 'https://example.com/la-bail.jpg',
       sourceUrl: 'https://www.npmjs.com/package/@nixzzy/la-bail',
       renderLargerThumbnail: true,
       showAdAttribution: false
@@ -1178,9 +1178,9 @@ Ada juga bentuk singkat yang duduk di sebelah konten, bukan di dalam `contextInf
 
 ```js
 await sock.sendMessage(jid, {
-  text: 'Elaina Baileys',
+  text: 'La-Bail',
   externalAdReply: {
-    title: 'Elaina Baileys',
+    title: 'La-Bail',
     body: 'Library WhatsApp Multi-Device modern',
     thumbnail: await fs.promises.readFile('./cover.jpg'),
     url: 'https://www.npmjs.com/package/@nixzzy/la-bail',
@@ -1413,7 +1413,7 @@ Permukaan builder-nya terdiri dari 213 nama yang tersebar di empat modul, dan it
 import { MB } from '@nixzzy/la-bail'
 
 await new MB.Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .addReply('Ping', 'ping')
   .send(jid)
 
@@ -1536,12 +1536,12 @@ Builder `Button` dipakai untuk pesan interaktif native-flow.
 import { MB } from '@nixzzy/la-bail'
 
 const message = new MB.Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih salah satu di bawah.')
   .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Buka Website', 'https://example.com')
-  .addCopy('Salin Kode', 'ELAINA2026')
+  .addCopy('Salin Kode', 'LABAIL2026')
 
 await message.send(jid)
 ```
@@ -1550,10 +1550,10 @@ await message.send(jid)
 
 ```js
 const message = new MB.Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/la-bail.jpg')
+  .setTitle('La-Bail')
   .setBody('Pesan interaktif dengan header gambar.')
-  .setFooter('Powered by Elaina Baileys')
+  .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
   .addUrl('Website', 'https://example.com')
 
@@ -1602,9 +1602,9 @@ Buat list single-select native dengan `addSelection`, `makeSection`, dan `makeRo
 
 ```js
 const list = new MB.Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih satu menu.')
-  .setFooter('Elaina Baileys')
+  .setFooter('La-Bail')
   .addSelection('Buka Menu')
   .makeSection('Menu Utama')
   .makeRow('', 'Profil', 'Buka menu profil', 'profile')
@@ -1656,11 +1656,11 @@ Kalau kamu butuh satu menu yang jalan di semua platform, pakai sampai 10 button 
 import { MB } from '@nixzzy/la-bail'
 
 const message = new MB.ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('La-Bail')
   .setSubtitle('WhatsApp Bot')
   .setBody('Pilih satu tindakan.')
-  .setFooter('Elaina Baileys')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setFooter('La-Bail')
+  .setThumbnail('https://example.com/la-bail.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
 
@@ -1690,7 +1690,7 @@ const card2 = await new MB.Button(sock)
 
 const carousel = new MB.Carousel(sock)
   .setBody('Pilih salah satu kartu di bawah.')
-  .setFooter('Elaina Carousel')
+  .setFooter('La-Bail Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)
@@ -1727,17 +1727,17 @@ Satu panggilan `send` mengirim dua stanza: pesannya, lalu suntingan `protocolMes
 import { MB } from '@nixzzy/la-bail'
 
 const rich = new MB.AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Dibuat dengan AIRich')
   .addText('Halo! Ini respons rich.')
-  .addCode('javascript', `console.log('Halo Elaina')`)
+  .addCode('javascript', `console.log('Halo La-Bail')`)
   .addTable([
     ['Fitur', 'Status'],
     ['Button', 'Tersedia'],
     ['Carousel', 'Tersedia'],
     ['AIRich', 'Eksperimental']
   ])
-  .addSuggest(['Lihat menu', 'Bantu aku', 'Tentang Elaina'])
+  .addSuggest(['Lihat menu', 'Bantu aku', 'Tentang La-Bail'])
 
 await rich.send(jid)
 ```
@@ -1944,11 +1944,11 @@ Node `<biz>` itu paruh yang lain, dan library ini sudah mengirimnya. Kalau butto
 Ini campuran lengkapnya lewat `sendMessage`, tanpa impor — satu jenis button, masih di dalam batasnya, jadi tergambar di mana-mana:
 
 ```js
-const teks = '✨ MENU ELAINA\n\nPilih kategori di bawah.'
+const teks = '✨ MENU LA-BAIL\n\nPilih kategori di bawah.'
 
 await sock.sendMessage(jid, {
   text: teks,
-  footer: 'Elaina - MultiDevice',
+  footer: 'La-Bail - MultiDevice',
   nativeFlow: [
     { text: 'Semua Menu', id: '.allmenu' },
     { text: 'Downloader', id: '.menu downloader' },
@@ -1960,7 +1960,7 @@ await sock.sendMessage(jid, {
     type: 'im_a2ui',
     uuid: crypto.randomUUID(),
     fallback: teks,
-    data: JSON.stringify({ type: 'info_card', title: '✨ MENU ELAINA', body: 'Pilih kategori di bawah.' })
+    data: JSON.stringify({ type: 'info_card', title: '✨ MENU LA-BAIL', body: 'Pilih kategori di bawah.' })
   }
 })
 ```
@@ -1970,7 +1970,7 @@ Mencampur jenis dalam satu pesan tidak masalah bagi pembaca di ponsel, dan bentu
 ```js
 await sock.sendMessage(jid, {
   text: 'Semua jenis tombol dalam satu pesan',
-  footer: 'Elaina - MultiDevice',
+  footer: 'La-Bail - MultiDevice',
   nativeFlow: [
     { text: 'Balas', id: '.menu' },
     { text: 'Situs', url: 'https://nixel.dev' },
@@ -2015,7 +2015,7 @@ Widget Bloks juga bisa hidup **di dalam** respons rich, bukan di sebelahnya, seb
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addText('*Statistik hari ini*')
 rich.addSection(MB.bloksSection('im_a2ui', { type: 'info_card', title: 'Penjualan', body: 'Rp 1.250.000' }))
@@ -2040,7 +2040,7 @@ Itu memancarkan `FOABloksPrimitive`, salah satu dari delapan belas nama yang jug
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addText('buka [Setelan](>whatsapp://settings), atau lihat [situsnya](https://nixel.dev)')
 
@@ -2080,7 +2080,7 @@ Setiap panggilan `add*` menerima `id`, `insertAt`, dan `replace`, jadi pesan yan
 import { MB } from '@nixzzy/la-bail'
 
 const rich = new MB.AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .addText('Sedang dikerjakan…', { id: 'intro' })
 
 await rich.send(jid)
@@ -2114,8 +2114,8 @@ Target yang salah melempar error bertipe ketimbang gagal tanpa suara — `ItemNo
 
 ```js
 const cards = new MB.AIRich(sock)
-  .addProduct({ title: 'Elaina', brand: 'Baileys', product_url: 'https://example.com' })
-  .addPost({ username: 'elaina', caption: 'Halo', url: 'https://example.com' })
+  .addProduct({ title: 'La-Bail', brand: 'Baileys', product_url: 'https://example.com' })
+  .addPost({ username: 'la-bail', caption: 'Halo', url: 'https://example.com' })
   .items
 
 rich.addSection(MB.newLayout('HScroll', cards), { id: 'mixed' })
@@ -2141,7 +2141,7 @@ MessageBuilder mencakup 11 dari primitif yang digambar langsung WA Web. Sisanya 
 import { MB } from '@nixzzy/la-bail'
 
 const rich = new MB.AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Dibuat dengan AIRich')
 
 rich.addText('*Laporan render*')
@@ -2251,7 +2251,7 @@ Lubang kedua ada di `readEmbeddedSections`: ia hanya mengambil entri `content` y
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addSection(MB.mapSection({
   staticMapUrl: 'https://example.com/static-map.png',
@@ -2327,7 +2327,7 @@ await rich.send(jid)
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addText('*Tempat makan dekat kamu*')
 rich.addMap([
@@ -2345,7 +2345,7 @@ Item itu node yang dibawa sebuah layout, bukan section yang berdiri sendiri, jad
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addSection(MB.mediaGridSection([
   MB.mediaItem({ previewUrl: 'https://example.com/1-small.jpg', fullUrl: 'https://example.com/1.jpg' }),
@@ -2378,7 +2378,7 @@ Dua layout bergabung dengan delapan yang sudah didukung: `multipleResponseSectio
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addSection(MB.quotaUpsellSection({
   title: 'Meta AI Plus',
@@ -2418,7 +2418,7 @@ Untuk apa pun yang belum dimodelkan di sini, `customSection` mengirim node-nya l
 ```js
 import { MB } from '@nixzzy/la-bail'
 
-const rich = new MB.AIRich(sock).setTitle('Elaina AI')
+const rich = new MB.AIRich(sock).setTitle('La-Bail AI')
 
 rich.addSection(MB.customSection('GenAISourcedItem', { sourced_item_type: 'THREADS_POST' }))
 rich.addSection(MB.customSection('GenAITopicLinkItem', { title: 'Bali' }, { layout: 'HScroll' }))
@@ -2525,7 +2525,7 @@ Ia membuka view-once dan pembungkus lainnya dulu, jadi kartu di dalam `viewOnceM
 > [!WARNING]
 > **Tidak ada pembungkus A2UI yang bisa dirender oleh akun biasa, dan itu bukan bug payload.** Aku sudah menguji dua-duanya langsung: `sendA2UI` (bloksWidget) hanya menampilkan `fallback` sebagai teks, dan `sendA2UIBloks` (richResponse/`FOABloksPrimitive`) menghasilkan gelembung kosong. Sebabnya ada di klien, bukan di pesan:
 >
-> **(1) `bloksWidget` (`sendA2UI`).** `WAWebInteractiveBloksWidget.react` menghitung `O = isA2UIWidget && !isBizBot1pMessage && im_a2ui_require_bot_attribution`. Prop `im_a2ui_require_bot_attribution` default **true** (`WAWebABPropsConfigs`: `[34324,"bool",!1,!0]`; `getABPropConfigValue` mengembalikan elemen ke-3 sebagai default). Kalau `O` true, klien menggambar `fallback` saja. `isBizBot1pMessage` berasal dari `WAWebMsgGetters.getBizBotType(...) === BIZ_1P`, yaitu field protobuf `WebMessageInfo.is1PBizBotMessage` nomor 56 — dan itu **bagian dari `oneof` `WebMessageInfo`**, di-set **server** saat pesan tiba; jalur kirim pun membuangnya secara eksplisit (`parseWebMessageInfo({ ...t, is1PBizBotMessage: void 0 })`). Pengirim tidak bisa mengisinya lewat `proto.Message`. Inilah kenapa yang muncul hanya `[3/10] null: Menu Elaina` + fallback.
+> **(1) `bloksWidget` (`sendA2UI`).** `WAWebInteractiveBloksWidget.react` menghitung `O = isA2UIWidget && !isBizBot1pMessage && im_a2ui_require_bot_attribution`. Prop `im_a2ui_require_bot_attribution` default **true** (`WAWebABPropsConfigs`: `[34324,"bool",!1,!0]`; `getABPropConfigValue` mengembalikan elemen ke-3 sebagai default). Kalau `O` true, klien menggambar `fallback` saja. `isBizBot1pMessage` berasal dari `WAWebMsgGetters.getBizBotType(...) === BIZ_1P`, yaitu field protobuf `WebMessageInfo.is1PBizBotMessage` nomor 56 — dan itu **bagian dari `oneof` `WebMessageInfo`**, di-set **server** saat pesan tiba; jalur kirim pun membuangnya secara eksplisit (`parseWebMessageInfo({ ...t, is1PBizBotMessage: void 0 })`). Pengirim tidak bisa mengisinya lewat `proto.Message`. Inilah kenapa yang muncul hanya `[3/10] null: Menu La-Bail` + fallback.
 >
 > **(2) `richResponse`/`FOABloksPrimitive` (`sendA2UIBloks`).** `cometComposedTextV2FoABloksPrimitiveParser` hanya memanggil `buildFoABloksNode` kalau `renderers.foABloksNodeRenderer` ada; kalau tidak, ia membangun node **"unsupported"** yang tidak menggambar apa pun (blank). Renderer itu diisi hanya kalau `isFoABloksNodeRendererEnabled()` — yaitu `gkx("6940")`, gatekeeper yang **tidak ada di tabel gkx** snapshot — bernilai true. Lebih dalam lagi, `foABloksNodeRenderer` merender dengan `<WAWebBloksEntryPointLoadable componentType="im_a2ui" componentData=… />`, dan `WAWebBloksEntryPointLoadable` memuat modul Bloks **dari Meta** (`JSResourceForInteraction("WAWebBloksEntryPoint.react").load()`). Jadi kartunya digambar oleh Bloks app bernama `im_a2ui` yang disediakan server, bukan oleh pesan.
 >
@@ -2564,7 +2564,7 @@ Ada dua bentuk A2UI, dan bedanya penting:
 await MB.sendA2UIBloks(sock, jid, [
     MB.a2uiColumn('root', ['img', 't1']),
     MB.a2uiImage('img', 'https://files.catbox.moe/5hojci.jpg'),
-    MB.a2uiText('t1', 'Elaina Bot')
+    MB.a2uiText('t1', 'La-Bail Bot')
 ], { uuid: crypto.randomUUID() })
 ```
 
@@ -2576,8 +2576,8 @@ Karena Android hanya menggambar `info_card` dan `list_card`, gunakan elemen itu 
 await MB.sendA2UI(sock, jid, [], {
     type: 'im_a2ui',
     uuid: crypto.randomUUID(),
-    fallback: '✨ MENU ELAINA\nPilih kategori di bawah.',
-    data: MB.a2uiInfoCard({ title: '✨ MENU ELAINA', body: 'Pilih kategori di bawah.' })
+    fallback: '✨ MENU LA-BAIL\nPilih kategori di bawah.',
+    data: MB.a2uiInfoCard({ title: '✨ MENU LA-BAIL', body: 'Pilih kategori di bawah.' })
 })
 ```
 
@@ -3577,7 +3577,7 @@ Untuk menaruh lencana audiens kustom di salah satunya, lihat [Audiens Status Kus
 
 ```js
 const newsletter = await sock.newsletterCreate(
-  'Elaina Updates',
+  'La-Bail Updates',
   'Channel update resmi'
 )
 
@@ -3589,7 +3589,7 @@ console.log(newsletter)
 ```js
 await sock.newsletterUpdateName(
   '123456789@newsletter',
-  'Elaina News'
+  'La-Bail News'
 )
 ```
 
@@ -3598,7 +3598,7 @@ await sock.newsletterUpdateName(
 ```js
 await sock.newsletterUpdateDescription(
   '123456789@newsletter',
-  'Kabar terbaru dari Elaina'
+  'Kabar terbaru dari La-Bail'
 )
 ```
 
@@ -3917,12 +3917,12 @@ const updates = await sock.getNewsletterStatusUpdates('123456789@newsletter', {
 
 #### Atribusi Status Channel
 
-Elaina Baileys membuka `StatusAttribution.Type.NEWSLETTER_STATUS` dengan metadata pembagian ulang channel yang sudah ada di WAProto.
+La-Bail membuka `StatusAttribution.Type.NEWSLETTER_STATUS` dengan metadata pembagian ulang channel yang sudah ada di WAProto.
 
 ```js
 await sock.sendMessage('status@broadcast', {
   image: { url: 'https://example.com/status.jpg' },
-  caption: 'Dibagikan dari Elaina Updates',
+  caption: 'Dibagikan dari La-Bail Updates',
   newsletterStatus: {
     newsletterJid: '123456789@newsletter',
     messageId: 42,
@@ -3960,7 +3960,7 @@ Pesan channel membawa nama tampilan dan foto admin yang memposting di dalam blok
 sock.ev.on('messages.upsert', ({ messages }) => {
   for (const msg of messages) {
     if (!msg.newsletterMeta) continue
-    console.log(msg.newsletterMeta.adminProfile.name)               // 'Rexx Hayanasi'
+    console.log(msg.newsletterMeta.adminProfile.name)               // 'Nixzzy Hayanasi'
     console.log(msg.newsletterMeta.adminProfile.pictureDirectPath)
     console.log(msg.newsletterMeta.paidPartnership)                 // postingan bersponsor
     console.log(msg.newsletterMeta.aiContent)                       // konten AI yang dideklarasikan sendiri
@@ -4086,7 +4086,7 @@ const list = await sock.newsletterDirectoryList({
   limit: 20
 })
 
-const found = await sock.newsletterDirectorySearch('elaina', { limit: 20 })
+const found = await sock.newsletterDirectorySearch('la-bail', { limit: 20 })
 const preview = await sock.newsletterDirectoryCategories({ categories: ['NEWS'], countryCode: 'ID' })
 ```
 
@@ -4139,9 +4139,9 @@ WhatsApp Web memindahkan username dan teks Info ke kueri MEX. Yang di sini meman
 
 ```js
 const current = await sock.getUsername()
-console.log(current) // { username: 'elaina', state: 'ACTIVE', pin: '1234' }
+console.log(current) // { username: 'la-bail', state: 'ACTIVE', pin: '1234' }
 
-await sock.setUsername('elaina')
+await sock.setUsername('la-bail')
 await sock.setUsernamePin('1234')
 await sock.removeUsernamePin()
 await sock.removeUsername()
@@ -4150,7 +4150,7 @@ await sock.removeUsername()
 Cek sebuah nama sebelum mengklaimnya:
 
 ```js
-const { available, suggestions } = await sock.checkUsernameAvailability('elaina')
+const { available, suggestions } = await sock.checkUsernameAvailability('la-bail')
 ```
 
 `setUsername` menghasilkan `true` hanya kalau server menjawab `SUCCESS`. `state` bernilai `ACTIVE` atau `RESERVED`; beri `{ reserved: true }` saat mengklaim nama yang direservasi.
@@ -4176,13 +4176,13 @@ Validasi tanpa memanggil server:
 ```js
 import { validateUsername, isUsernamePin, displayUsername } from '@nixzzy/la-bail'
 
-validateUsername('rexx.hayanasi')  // { isValid: true }
-validateUsername('rexx.com')       // { isValid: false, errorType: 'INVALID_DOMAIN_SUFFIX' }
+validateUsername('nixzzy.hayanasi')  // { isValid: true }
+validateUsername('nixzzy.com')       // { isValid: false, errorType: 'INVALID_DOMAIN_SUFFIX' }
 isUsernamePin('1234')              // true
-displayUsername('rexx')            // '@rexx'
+displayUsername('nixzzy')            // '@nixzzy'
 ```
 
-`@` di depan dilepas untukmu, jadi `setUsername('@elaina')` dan `setUsername('elaina')` itu panggilan yang sama.
+`@` di depan dilepas untukmu, jadi `setUsername('@la-bail')` dan `setUsername('la-bail')` itu panggilan yang sama.
 
 ### Info / Status Teks
 
@@ -4247,7 +4247,7 @@ const preview = await sock.fetchServerLinkPreview('https://example.com')
 
 ```js
 const group = await sock.groupCreate(
-  'Elaina Community',
+  'La-Bail Community',
   [
     '6281234567890@s.whatsapp.net',
     '6289876543210@s.whatsapp.net'
@@ -4289,7 +4289,7 @@ await sock.groupParticipantsUpdate(groupJid, [userJid], 'demote')
 ```js
 await sock.groupUpdateDescription(
   groupJid,
-  'Selamat datang di Elaina Community 💜'
+  'Selamat datang di La-Bail Community 💜'
 )
 ```
 
@@ -4379,7 +4379,7 @@ Komunitas itu induk yang memiliki grup-grup. Setiap metodenya mencerminkan padan
 ### Membuat dan Menautkan
 
 ```js
-const community = await sock.communityCreate('Elaina Community', 'Untuk apa komunitas ini')
+const community = await sock.communityCreate('La-Bail Community', 'Untuk apa komunitas ini')
 
 const group = await sock.communityCreateGroup('Pengumuman', [userJid], community.id)
 
@@ -4741,12 +4741,12 @@ for (const entry of results) {
 `onWhatsApp` hanya menerima nomor telepon. Untuk resolve **`@username` → JID** (mulai chat lewat username) pakai `onWhatsAppUsername`:
 
 ```js
-const found = await sock.onWhatsAppUsername('@elaina', 'namalain')
+const found = await sock.onWhatsAppUsername('@la-bail', 'namalain')
 for (const entry of found) {
   console.log(entry.jid, entry.exists)
 }
 
-const withPin = await sock.onWhatsAppUsername({ username: 'elaina', pin: '1234' })
+const withPin = await sock.onWhatsAppUsername({ username: 'la-bail', pin: '1234' })
 ```
 
 Terima satu atau banyak username sekaligus: string biasa, atau objek `{ username, pin }` kalau username itu dilindungi PIN. Mengembalikan `[{ jid, exists }]` — `jid` adalah JID hasil resolve dari server. Di balik layar ini USync query protokol `contact` dengan atribut `username`/`pin` (bentuk node yang sama dipakai klien resmi), dan JID dibaca dari `jid` node balasan.
@@ -4777,7 +4777,7 @@ await sock.chatModify({ markRead: false, lastMessages: [msg] }, jid)
 await sock.chatModify({ star: { messages: [{ id: msg.key.id, fromMe: msg.key.fromMe }], star: true } }, jid)
 await sock.chatModify({ clear: true, lastMessages: [msg] }, jid)
 await sock.chatModify({ delete: true, lastMessages: [msg] }, jid)
-await sock.chatModify({ contact: { fullName: 'Elaina' } }, jid)
+await sock.chatModify({ contact: { fullName: 'La-Bail' } }, jid)
 ```
 
 `mute` itu durasi dalam milidetik, dan `null` membatalkan pembisuan. Beberapa di antaranya butuh `lastMessages` — server memakainya untuk menempatkan perubahan itu di garis waktu chat-nya, dan ia melempar error tanpa itu.
@@ -4814,7 +4814,7 @@ await sock.removeMessageLabel(jid, messageId, labelId)
 
 ```js
 const profile = await sock.getBusinessProfile(jid)
-await sock.updateBusinessProfile({ description: 'Toko Elaina', address: 'Jakarta', email: 'halo@example.com' })
+await sock.updateBusinessProfile({ description: 'Toko La-Bail', address: 'Jakarta', email: 'halo@example.com' })
 
 const catalog = await sock.getCatalog({ jid, limit: 10 })
 const collections = await sock.getCollections(jid, 51)
@@ -4827,7 +4827,7 @@ const order = await sock.getOrderDetails(orderId, tokenBase64)
 
 ```js
 const created = await sock.productCreate({
-  name: 'Paket Stiker Elaina',
+  name: 'Paket Stiker La-Bail',
   description: 'Satu paket stiker',
   price: 15000,
   currency: 'IDR',
@@ -4842,11 +4842,11 @@ await sock.productDelete([created.id])
 ### Profil dan Balasan Cepat
 
 ```js
-await sock.updateProfileName('Elaina')
+await sock.updateProfileName('La-Bail')
 await sock.updateCoverPhoto(buffer)
 await sock.addOrEditQuickReply({ shortcut: 'hi', message: 'Halo!', keywords: ['halo'] })
 
-await sock.addOrEditContact(jid, { fullName: 'Elaina' })
+await sock.addOrEditContact(jid, { fullName: 'La-Bail' })
 await sock.removeContact(jid)
 ```
 
@@ -5375,7 +5375,7 @@ Reveal key-nya AES-256-GCM, 32 byte, dengan IV 12 byte dan tag-nya ditambahkan k
 > Semua gerbang untuk fitur ini mati secara bawaan di klien yang dikirim WhatsApp (`scheduled_messages_sender_enabled`, `scheduled_messages_receiver_enabled`, `channels_scheduling_updates_enabled`). Builder di sini sudah cocok dengan format wire yang dipakai klien, tapi sampai WhatsApp mengaktifkan fiturnya untuk satu akun, server bisa menolak atau mengabaikan permintaannya. Anggap eksperimental.
 
 ## 🧪 API Pesan WhatsApp Modern
-Elaina Baileys membuka helper untuk jenis pesan protobuf yang lebih baru yang sudah ada di WAProto yang dibawa. API ini eksperimental karena WhatsApp bisa menggerbangi penggambaran atau penerimaan servernya per akun, per platform, atau per rollout.
+La-Bail membuka helper untuk jenis pesan protobuf yang lebih baru yang sudah ada di WAProto yang dibawa. API ini eksperimental karena WhatsApp bisa menggerbangi penggambaran atau penerimaan servernya per akun, per platform, atau per rollout.
 
 ```js
 import {
@@ -5578,7 +5578,7 @@ await sock.sendMessage('123456789@newsletter', {
 await sock.sendMessage(jid, {
   statusQuestionAnswer: {
     key: statusQuestion.key,
-    text: 'Elaina Baileys'
+    text: 'La-Bail'
   }
 })
 ```
@@ -5629,7 +5629,7 @@ await sock.sendMessage(jid, {
 await sock.sendMessage(userJid, {
   newsletterAdminInvite: {
     newsletterJid: '123456789@newsletter',
-    newsletterName: 'Elaina Updates',
+    newsletterName: 'La-Bail Updates',
     caption: 'Gabung sebagai admin',
     inviteExpiration: Math.floor(Date.now() / 1000) + 86400
   }
@@ -5644,7 +5644,7 @@ await sock.sendMessage(userJid, {
 await sock.sendMessage(userJid, {
   newsletterFollowerInvite: {
     newsletterJid: '123456789@newsletter',
-    newsletterName: 'Elaina Updates',
+    newsletterName: 'La-Bail Updates',
     caption: 'Ikuti channel ini'
   }
 })
@@ -5989,8 +5989,8 @@ await sock.sendMessage(jid, {
 ```js
 await sock.sendMessage(jid, {
   eventInvite: {
-    eventId: 'elaina-event-001',
-    eventTitle: 'Acara Komunitas Elaina',
+    eventId: 'la-bail-event-001',
+    eventTitle: 'Acara Komunitas La-Bail',
     startTime: new Date(Date.now() + 3600000),
     endTime: new Date(Date.now() + 7200000),
     caption: 'Sampai jumpa di sana'
@@ -6005,7 +6005,7 @@ const created = await sock.sendMessage(jid, {
   scheduledCall: {
     scheduledTimestampMs: new Date(Date.now() + 3600000),
     callType: 'VIDEO',
-    title: 'Panggilan Elaina'
+    title: 'Panggilan La-Bail'
   }
 })
 ```
@@ -6023,7 +6023,7 @@ await sock.sendMessage(jid, {
 
 ### Penanda Broadcast Lokasi
 
-WhatsApp Desktop mengenali `location@broadcast` secara terpisah dari `status@broadcast`. Elaina Baileys membuka penanda dan pendeteksinya tanpa memperlakukannya sebagai fanout status biasa.
+WhatsApp Desktop mengenali `location@broadcast` secara terpisah dari `status@broadcast`. La-Bail membuka penanda dan pendeteksinya tanpa memperlakukannya sebagai fanout status biasa.
 
 ```js
 console.log(LOCATION_BROADCAST_JID)
@@ -6057,7 +6057,7 @@ import {
 Helper ini mengembalikan konten pesan yang kompatibel dengan protobuf dan bisa diserahkan ke `generateWAMessageFromContent` atau logika relay buatanmu sendiri.
 
 > [!IMPORTANT]
-> Build WhatsApp Desktop yang diperiksa juga membuka nama skema yang berkaitan dengan pembagian riwayat bot dan verifikasi identitas. Keduanya sengaja belum ditambahkan sampai nomor field protobuf, pesan induk, dan tata letak wire-nya terkonfirmasi. Elaina Baileys tidak menebak-nebak tag protobuf.
+> Build WhatsApp Desktop yang diperiksa juga membuka nama skema yang berkaitan dengan pembagian riwayat bot dan verifikasi identitas. Keduanya sengaja belum ditambahkan sampai nomor field protobuf, pesan induk, dan tata letak wire-nya terkonfirmasi. La-Bail tidak menebak-nebak tag protobuf.
 
 ---
 
@@ -6219,7 +6219,7 @@ Sebelum menyalahkan sender key, kesampingkan dulu dua penyebab yang lebih murah:
 Saat memakai kode pairing kustom:
 
 ```js
-await sock.requestPairingCode(phone, 'ELAINA01')
+await sock.requestPairingCode(phone, 'LABAIL01')
 ```
 
 Nilai kustomnya harus berisi tepat delapan karakter.
@@ -6296,7 +6296,7 @@ Proyek ini ada berkat kerja banyak pengembang dan proyek open source.
 
 ### Pemelihara Proyek
 
-- **RexxHayanasi** — pemelihara, pengembangan fork, integrasi, perbaikan, fitur, dan penamaan proyek.
+- **Nixzzy** — pemelihara, pengembangan fork, integrasi, perbaikan, fitur, dan penamaan proyek.
 
 ### Baileys / Upstream
 
@@ -6334,7 +6334,7 @@ Terima kasih kepada semua pihak yang telah memberikan dukungan, inspirasi, dan k
 
 - **Allah SWT** — atas rahmat, kemudahan, dan perlindungan-Nya.
 - **Orang Tua** — atas doa dan dukungan yang tiada henti.
-- **RexxHayanasi** — pengembang dan maintainer proyek.
+- **Nixzzy** — pengembang dan maintainer proyek.
 - Seluruh contributor dan komunitas open source yang membantu perkembangan Baileys.
 
 </details>
@@ -6347,15 +6347,15 @@ Terima kasih kepada semua pihak yang telah memberikan dukungan, inspirasi, dan k
 <table align="center">
   <tr>
     <td align="center" width="180">
-      <a href="https://github.com/RexxHayanasi">
+      <a href="https://github.com/Nixzzy">
         <img
           src="https://avatars.githubusercontent.com/u/150516773?v=4"
           width="90"
           height="90"
-          alt="RexxHayanasi"
+          alt="Nixzzy"
         />
         <br />
-        <b>RexxHayanasi</b>
+        <b>Nixzzy</b>
       </a>
       <br />
       <sub>Pemelihara Proyek</sub>
@@ -6417,7 +6417,7 @@ Terima kasih kepada semua pihak yang telah memberikan dukungan, inspirasi, dan k
 
 Proyek ini didistribusikan di bawah lisensi yang disertakan bersama repo/paketnya.
 
-**La-Bail** dipelihara oleh **nixzzy / Bocil-Biasa**, di-fork dari **@rexxhayanasi/elaina-baileys** (dipelihara oleh **RexxHayanasi**) yang diturunkan dari **WhiskeySockets/Baileys**. Proyek ini membawa pemberitahuan hak cipta, lisensi, dan atribusi upstream yang berlaku.
+**La-Bail** dipelihara oleh **nixzzy / Bocil-Biasa**, di-fork dari **@nixzzy/la-bail** (dipelihara oleh **Nixzzy**) yang diturunkan dari **WhiskeySockets/Baileys**. Proyek ini membawa pemberitahuan hak cipta, lisensi, dan atribusi upstream yang berlaku.
 
 Jangan menghapus pemberitahuan hak cipta atau atribusi pihak ketiga yang diwajibkan lisensinya masing-masing.
 

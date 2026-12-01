@@ -22,7 +22,7 @@ if (!nomor) {
  * Pairing writes creds as it goes, and reusing the bot's folder would replace
  * the identity it is already connected with.
  */
-const sesi = join(tmpdir(), 'elaina-uji-pairing-' + Date.now())
+const sesi = join(tmpdir(), 'la-bail-uji-pairing-' + Date.now())
 
 const log = (...bagian) => console.log(new Date().toISOString().slice(11, 19), ...bagian)
 

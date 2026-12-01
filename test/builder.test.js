@@ -371,7 +371,7 @@ test('a2ui-bloks-rich', async () => {
     const components = [
         a2uiColumn('root', ['img', 't1']),
         a2uiImage('img', 'https://files.catbox.moe/5hojci.jpg'),
-        a2uiText('t1', 'Elaina Bot')
+        a2uiText('t1', 'La-Bail Bot')
     ];
 
     const section = buildA2UISection(components, { uuid: 'u-1' });
@@ -400,7 +400,7 @@ test('a2ui-bloks-rich', async () => {
     assert.equal(info.a2ui.root, 'root');
     assert.equal(info.a2ui.components.length, 3);
     assert.equal(info.a2ui.catalogId, undefined);
-    assert.equal(info.text, 'Elaina Bot');
+    assert.equal(info.text, 'La-Bail Bot');
 
     await assert.rejects(() => sendA2UIBloks(null, '2@s.whatsapp.net', components), TypeError);
     await assert.rejects(() => sendA2UIBloks(sock, '', components), TypeError);
@@ -911,8 +911,8 @@ test('metaai-sections', async () => {
             sportsSection({ gameId: 'g1', league: SportsLeague.EURO, status: SportsGameStatus.LIVE }),
             videoSection({ postId: '9', progressiveUrls: ['https://v.test/a.mp4'] }),
             reminderSection({ reminderId: 'r1', title: 'Bangun' }),
-            commentSection({ text: 'halo', actorName: 'Rexx' }),
-            compactEntitySection({ title: 'Rexx', entityId: '5' }),
+            commentSection({ text: 'halo', actorName: 'Nixzzy' }),
+            compactEntitySection({ title: 'Nixzzy', entityId: '5' }),
             actionListSection([actionListRow({ title: 'Buka' })]),
             searchPlannerSection({ steps: [plannerStep({ title: 'cari' })] }),
             searchResultV2Section({ queryUrl: 'https://s.test' }),
@@ -975,7 +975,7 @@ test('metaai-sections', async () => {
         assert.equal(comment.likes_count, 3);
         assert.equal(comment.replies_count, 1);
 
-        const entity = primitive(compactEntitySection({ title: 'Rexx', entityId: 5 }));
+        const entity = primitive(compactEntitySection({ title: 'Nixzzy', entityId: 5 }));
         assert.equal(entity.entity_id, '5');
         assert.equal(entity.entity_type, CompactEntityType.PERSON);
 
@@ -1020,7 +1020,7 @@ test('metaai-sections', async () => {
         assert.equal(grid.view_model.__typename, 'GenAIGridLayoutViewModel');
         assert.equal(grid.view_model.primitives[0].__typename, 'GenAIMediaItem');
 
-        assert.equal(socialEntityItem({ entityId: 1, name: 'Rexx' }).entity_name, 'Rexx');
+        assert.equal(socialEntityItem({ entityId: 1, name: 'Nixzzy' }).entity_name, 'Nixzzy');
         assert.equal(productEntityItem({ productId: 2, imageUrl: 'https://i.test/x.jpg' }).image.url, 'https://i.test/x.jpg');
         assert.equal(threadSurfingItem({ entity: 'Bali', prompts: ['apa itu'] }).prompts[0].prompt_id, '0');
         assert.equal(sideBySideSurveyItem({ surveyId: 4 }).survey_id, '4');
@@ -1495,7 +1495,7 @@ test('airich-verification-flag', async () => {
      * The default now omits the proof entirely, so the state is UNKNOWN and that branch is
      * never reached. build() reports which of the three shapes went out.
      */
-    const omitted = await new AIRich({}).setTitle('Elaina AI').addMetadata('Sumber: BMKG').build('628@s.whatsapp.net');
+    const omitted = await new AIRich({}).setTitle('La-Bail AI').addMetadata('Sumber: BMKG').build('628@s.whatsapp.net');
     assert.equal(omitted.aiVerification, 'omitted', 'the default no longer ships a fake proof');
     assert.equal('verificationMetadata' in omitted.message.messageContextInfo.botMetadata, false, 'no proof field at all → state UNKNOWN, not FAILED');
 
