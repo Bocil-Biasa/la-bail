@@ -1,3 +1,8 @@
+<!--
+La-Bail (LecyMD fork)
+Customized & maintained by Nixzzy / Bocil-Biasa.
+Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+-->
 # MessageBuilder
 
 MessageBuilder sudah termasuk di dalam paket. Fungsinya membangun tipe pesan interaktif WhatsApp tanpa kamu merakit protobuf-nya sendiri.
@@ -12,7 +17,7 @@ import {
   MessageBuilder,
   MB,
   MESSAGE_BUILDER_VERSION
-} from '@rexxhayanasi/elaina-baileys'
+} from '@nixzzy/la-bail'
 ```
 
 Kelas-kelasnya juga bisa diakses lewat namespace `MessageBuilder` atau alias pendeknya `MB`:
@@ -29,12 +34,12 @@ Semua builder menerima socket di constructor dan diakhiri `.send(jid)`. Pakai `.
 `Button` membangun pesan interaktif native-flow — tipe tombol yang modern.
 
 ```js
-import { Button } from '@rexxhayanasi/elaina-baileys'
+import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
   .setTitle('Elaina Menu')
   .setBody('Pilih salah satu di bawah.')
-  .setFooter('@rexxhayanasi/elaina-baileys')
+  .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Buka Website', 'https://example.com')
   .addCopy('Salin Kode', 'ELAINA2026')
@@ -51,7 +56,7 @@ const message = new Button(sock)
   .setImage('https://example.com/elaina.jpg')
   .setTitle('Elaina')
   .setBody('Pesan interaktif dengan header gambar.')
-  .setFooter('Powered by Elaina Baileys')
+  .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
   .addUrl('Website', 'https://example.com')
 
@@ -100,7 +105,7 @@ List pilihan tunggal adalah `Button` dengan `addSelection`, lalu section dan row
 const list = new Button(sock)
   .setTitle('Elaina Menu')
   .setBody('Pilih satu menu.')
-  .setFooter('Elaina Baileys')
+  .setFooter('La-Bail')
   .addSelection('Buka Menu')
   .makeSection('Menu Utama')
   .makeRow('', 'Profil', 'Buka menu profil', 'profile')
@@ -117,29 +122,48 @@ Row menempel ke section yang dideklarasikan di atasnya, jadi panggil `makeSectio
 
 ## ButtonV2
 
-`ButtonV2` adalah builder tombol klasik yang lebih sederhana. Jenis tombolnya lebih sedikit, pengaturannya lebih ringkas.
+`ButtonV2` adalah builder interaktif modern yang dipakai fork ini. Mendukung quick reply, URL, call, copy button, single-select list, header kupon/promo, price tag, location header, dan media header langsung. Export `Button` lama tetap menjadi alias ke `ButtonV2` agar kompatibel (`ButtonLegacy` adalah implementasi native-flow lama).
 
 ```js
-import { ButtonV2 } from '@rexxhayanasi/elaina-baileys'
+import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
   .setTitle('Elaina')
   .setSubtitle('WhatsApp Bot')
   .setBody('Pilih tindakan.')
-  .setFooter('Elaina Baileys')
+  .setFooter('La-Bail')
   .setThumbnail('https://example.com/elaina.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
+  .addReply('Tentang', 'about')
+  .addUrl('Website', 'https://example.com')
 
 await message.send(jid)
 ```
+
+API tambahan (ekstensi fork pada `ButtonV2`; semuanya chainable):
+
+| Method | Fungsi |
+|---|---|
+| `setPriceTag(amount, currency)` | header product dengan price tag (harga ditampilkan di WhatsApp) |
+| `setCoupon(code)` / `setCode(code)` | header kupon `copy_code`; `limited_time_offer` pada `messageParamsJson` dibuat otomatis jika tidak ada `setMessageParamsJson` eksplisit |
+| `setProduct({ title, description, price, currency, retailerId, code, businessOwnerJid, image })` | product header terstruktur |
+| `setLocation({ name, address, degreesLatitude, degreesLongitude, jpegThumbnail })` | header kartu lokasi |
+| `setMessageParamsJson(json)` | payload nativeFlow `messageParamsJson` eksplisit |
+| `setRawThumbnail(base64)` / `setThumbnail(path)` | raw/remote thumbnail untuk header |
+
+Catatan:
+- Jika ada tombol `single_select`, header product/kupon dinonaktifkan agar list render rapi.
+- `setCode`/`setCoupon` **tidak** memaksa harga; keduanya mengatur teks `limited_time_offer` dan `copy_code` otomatis.
+- Gunakan `setMessageParamsJson({ ... })` untuk params custom penuh (menggantikan JSON kupon otomatis).
+- `Button` lama tetap alias ke `ButtonV2` agar plugin/back-compat tidak rusak.
 
 ## Carousel
 
 Carousel adalah beberapa kartu yang bisa digeser. Bangun tiap kartu dengan `Button.toCard()`, lalu serahkan ke `Carousel`.
 
 ```js
-import { Button, Carousel } from '@rexxhayanasi/elaina-baileys'
+import { Button, Carousel } from '@nixzzy/la-bail'
 
 const card1 = await new Button(sock)
   .setImage('https://example.com/card1.jpg')
@@ -171,7 +195,7 @@ await carousel.send(jid)
 `AIRich` membangun respons kaya dengan blok konten campuran — teks, kode, tabel — dalam satu pesan.
 
 ```js
-import { AIRich } from '@rexxhayanasi/elaina-baileys'
+import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
   .setTitle('Elaina AI')

@@ -1,3 +1,8 @@
+<!--
+La-Bail (LecyMD fork)
+Customized & maintained by Nixzzy / Bocil-Biasa.
+Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+-->
 # Newsletter
 
 Newsletters are WhatsApp channels. A channel JID ends in `@newsletter`, and messages inside one are addressed by a numeric **server id** rather than by a message key.
@@ -178,4 +183,4 @@ Derived does not mean broken; it means untested against a server. When one answe
 > [!NOTE]
 > `newsletterSubscribers` uses a query id that in the current bundle belongs to the pending-admin-invites query, and its data path does not exist in that response. Use `newsletterFollowers`, which is what WhatsApp Web itself uses. The old binding was left in place rather than silently repointed.
 
-Full detail is in [EXPERIMENTAL.md](https://github.com/rexxzyid/elaina-baileys/blob/main/EXPERIMENTAL.md).
+Full detail is in [EXPERIMENTAL.md](https://github.com/Bocil-Biasa/la-bail/blob/main/EXPERIMENTAL.md).

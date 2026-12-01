@@ -1,3 +1,8 @@
+<!--
+La-Bail (LecyMD fork)
+Customized & maintained by Nixzzy / Bocil-Biasa.
+Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi) of WhiskeySockets/Baileys.
+-->
 # MessageBuilder
 
 MessageBuilder is included in the package. It builds WhatsApp's interactive message types without you assembling the protobuf by hand.
@@ -12,7 +17,7 @@ import {
   MessageBuilder,
   MB,
   MESSAGE_BUILDER_VERSION
-} from '@rexxhayanasi/elaina-baileys'
+} from '@nixzzy/la-bail'
 ```
 
 The classes are also reachable through the `MessageBuilder` namespace or its short alias `MB`:
@@ -29,12 +34,12 @@ Every builder takes the socket in its constructor and ends with `.send(jid)`. Us
 `Button` builds native-flow interactive messages — the modern button type.
 
 ```js
-import { Button } from '@rexxhayanasi/elaina-baileys'
+import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
   .setTitle('Elaina Menu')
   .setBody('Choose an option below.')
-  .setFooter('@rexxhayanasi/elaina-baileys')
+  .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Open Website', 'https://example.com')
   .addCopy('Copy Code', 'ELAINA2026')
@@ -51,7 +56,7 @@ const message = new Button(sock)
   .setImage('https://example.com/elaina.jpg')
   .setTitle('Elaina')
   .setBody('Interactive message with image header.')
-  .setFooter('Powered by Elaina Baileys')
+  .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
   .addUrl('Website', 'https://example.com')
 
@@ -100,7 +105,7 @@ A single-select list is a `Button` with `addSelection`, then sections and rows:
 const list = new Button(sock)
   .setTitle('Elaina Menu')
   .setBody('Select one menu.')
-  .setFooter('Elaina Baileys')
+  .setFooter('La-Bail')
   .addSelection('Open Menu')
   .makeSection('Main Menu')
   .makeRow('', 'Profile', 'Open profile menu', 'profile')
@@ -117,29 +122,48 @@ Rows attach to the section declared above them, so call `makeSection` before the
 
 ## ButtonV2
 
-`ButtonV2` is the simpler classic button builder. Fewer button types, less to configure.
+`ButtonV2` is the modern interactive builder used by this fork. It supports quick replies, URLs, calls, copy buttons, single-select lists, coupon/promo headers, price tags, location headers, and direct media headers. The legacy `Button` export remains as an alias to `ButtonV2` for compatibility (`ButtonLegacy` is the old native-flow implementation).
 
 ```js
-import { ButtonV2 } from '@rexxhayanasi/elaina-baileys'
+import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
   .setTitle('Elaina')
   .setSubtitle('WhatsApp Bot')
   .setBody('Choose an action.')
-  .setFooter('Elaina Baileys')
+  .setFooter('La-Bail')
   .setThumbnail('https://example.com/elaina.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
+  .addReply('About', 'about')
+  .addUrl('Website', 'https://example.com')
 
 await message.send(jid)
 ```
+
+Extended API (fork extensions on `ButtonV2`; all chainable):
+
+| Method | What it does |
+|---|---|
+| `setPriceTag(amount, currency)` | product header with a price tag (price shown in WhatsApp) |
+| `setCoupon(code)` / `setCode(code)` | coupon header carrying `copy_code`; `limited_time_offer` messageParamsJson is emitted automatically when no explicit `setMessageParamsJson` is provided |
+| `setProduct({ title, description, price, currency, retailerId, code, businessOwnerJid, image })` | structured product header with price/coupon info |
+| `setLocation({ name, address, degreesLatitude, degreesLongitude, jpegThumbnail })` | location header card |
+| `setMessageParamsJson(json)` | explicit nativeFlow `messageParamsJson` payload |
+| `setRawThumbnail(base64)` / `setThumbnail(path)` | raw or remote thumbnail for headers |
+
+Notes:
+- When a `single_select` list is present, the product/coupon header is suppressed so the list renders cleanly.
+- `setCode`/`setCoupon` do **not** force a price; they set `limited_time_offer` text and `copy_code` automatically.
+- Use `setMessageParamsJson({ ... })` to pass fully custom params (overrides any automatic coupon JSON).
+- `list_omp_skills`/`read_omp_skill` in the MCP server are unaffected; these are WhatsApp message headers.
 
 ## Carousel
 
 A carousel is several cards you can swipe. Build each card with `Button.toCard()`, then hand them to `Carousel`.
 
 ```js
-import { Button, Carousel } from '@rexxhayanasi/elaina-baileys'
+import { Button, Carousel } from '@nixzzy/la-bail'
 
 const card1 = await new Button(sock)
   .setImage('https://example.com/card1.jpg')
@@ -171,7 +195,7 @@ await carousel.send(jid)
 `AIRich` builds rich responses with mixed content blocks — text, code, tables — in one message.
 
 ```js
-import { AIRich } from '@rexxhayanasi/elaina-baileys'
+import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
   .setTitle('Elaina AI')

@@ -1,3 +1,9 @@
+/**
+ * La-Bail (LecyMD fork)
+ * Customized & maintained by Nixzzy / Bocil-Biasa.
+ * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
+ */
 export declare const VERSION: "4.7";
 export declare const MESSAGE_BUILDER_VERSION: "4.7";
 
@@ -83,13 +89,31 @@ export declare class Button extends BaseBuilder {
 export declare class ButtonV2 extends BaseBuilder {
   constructor(client: any);
   loadFrom(msg: any): this;
+  clearButtons(): this;
   addButton(displayText?: string, buttonId?: string): this;
+  addReply(displayText?: string, id?: string, options?: Record<string, any>): this;
+  addUrl(displayText?: string, url?: string, options?: Record<string, any>): this;
+  addCall(displayText?: string, phoneNumber?: string, options?: Record<string, any>): this;
+  addCopy(displayText?: string, copyCode?: string, options?: Record<string, any>): this;
+  addSelection(title: string, options?: Record<string, any>): this;
+  makeSection(title?: string, highlight_label?: string): this;
+  makeRow(header?: string, title?: string, description?: string, id?: string): this;
   addRawButton(obj: Record<string, any>): this;
-  setRawThumbnail(thumbnail: string): this;
-  setThumbnail(path: any): this;
+  setImage(path: any, options?: Record<string, any>): this;
+  setVideo(path: any, options?: Record<string, any>): this;
+  setDocument(path: any, options?: Record<string, any>): this;
   setMedia(obj: Record<string, any>): this;
-  build(jid: string, options?: Record<string, any>): Promise<any>;
-  send(jid: string, options?: Record<string, any>): Promise<any>;
+  setRawThumbnail(thumbnail: string | Buffer): this;
+  setThumbnail(path: any): this;
+  setPriceTag(amount?: number, currency?: string): this;
+  setCoupon(code: string): this;
+  setCode(code: string): this;
+  setProduct(args: { title?: string; description?: string; price?: number; currency?: string; retailerId?: string; code?: string; businessOwnerJid?: string; image?: any }): this;
+  setLocation(args: { name?: string; address?: string; degreesLatitude?: number; degreesLongitude?: number; jpegThumbnail?: any }): this;
+  setMessageParamsJson(json: string | Record<string, any>): this;
+  toCard(): Promise<any>;
+  build(jid: string, options?: Record<string, any> & { legacyButtons?: boolean; viewOnce?: boolean }): Promise<any>;
+  send(jid: string, options?: Record<string, any> & { legacyButtons?: boolean; viewOnce?: boolean }): Promise<any>;
 }
 
 export declare class Carousel extends BaseBuilder {

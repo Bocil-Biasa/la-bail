@@ -1,3 +1,9 @@
+/**
+ * La-Bail (LecyMD fork)
+ * Customized & maintained by Nixzzy / Bocil-Biasa.
+ * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
+ */
 export declare const AI_RICH_LAYOUTS: readonly string[];
 export declare const AI_RICH_PRIMITIVES: readonly string[];
 export declare const AI_RICH_INLINE_ENTITIES: readonly string[];
@@ -264,6 +270,13 @@ export declare function a2uiSurface(components: A2UIComponent[], options?: {
     version?: string;
     type?: string;
     title?: string;
+
+export declare function a2uiSurface(components: A2UIComponent[], options?: {
+    surfaceId?: string;
+    root?: string;
+    catalogId?: string;
+    sendDataModel?: boolean;
+    version?: string;
 }): any;
 
 export declare function a2uiWidget(components: A2UIComponent[], options?: {
@@ -277,6 +290,12 @@ export declare function a2uiWidget(components: A2UIComponent[], options?: {
     title?: string;
     fallback?: string;
     data?: any;
+    catalogId?: string;
+    sendDataModel?: boolean;
+    version?: string;
+    type?: string;
+    title?: string;
+    fallback?: string;
 }): BloksWidget;
 
 export declare function sendA2UI(sock: any, jid: string, components: A2UIComponent[], options?: {

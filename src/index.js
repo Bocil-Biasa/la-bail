@@ -1,4 +1,12 @@
+/**
+ * La-Bail (LecyMD fork)
+ * Customized & maintained by Nixzzy / Bocil-Biasa.
+ * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
+ */
 
+import chalk from 'chalk';
+import figlet from 'figlet';
 import makeWASocket from './Socket/index.js';
 import { AIRich, Button, ButtonV2, Carousel, MessageBuilder, Toolkit } from './MessageBuilder/index.js';
 import * as messageBuilderExtras from './MessageBuilder/extras.js';
@@ -19,6 +27,13 @@ export * from './MessageBuilder/extras.js';
 export * from './MessageBuilder/metaai.js';
 export * from './MessageBuilder/bot-signature.js';
 export * from './Voip/index.js';
+
+if (!global._laBailBannerLogged) {
+    global._laBailBannerLogged = true;
+    console.log(chalk.hex("#f472b6")(figlet.textSync('La-Bail', { font: 'Standard' })));
+    console.log(chalk.hex("#a78bfa")('  WhatsApp Multi-Device library — fork of Elaina-Baileys / Baileys'));
+    console.log(chalk.gray('  Customized by Nixzzy / Bocil-Biasa (c) 2026\n'));
+}
 
 const builderMembers = [
     ...Object.entries(messageBuilderExtras),

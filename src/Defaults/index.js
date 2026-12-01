@@ -1,3 +1,9 @@
+/**
+ * La-Bail (LecyMD fork)
+ * Customized & maintained by Nixzzy / Bocil-Biasa.
+ * Fork of @rexxhayanasi/elaina-baileys (RexxHayanasi), itself a fork of WhiskeySockets/Baileys.
+ * Not affiliated with, endorsed by, or sponsored by WhatsApp/Meta.
+ */
 /* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
 import { proto } from '../../WAProto/index.js';
 import { makeLibSignalRepository } from '../Signal/libsignal.js';
