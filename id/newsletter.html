@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../en/newsletter.html">EN</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,18 +37,19 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">Di halaman ini</span><a href="#membuat-dan-menyunting">Membuat dan menyunting</a><a href="#follow-dan-mute">Follow dan mute</a><a href="#membaca-channel">Membaca channel</a><a href="#reaksi">Reaksi</a><a href="#cek-dulu-apa-yang-boleh-kamu-lakukan">Cek dulu apa yang boleh kamu lakukan</a><a href="#moderasi">Moderasi</a><a href="#admin">Admin</a><a href="#polling-dan-siapa-yang-memilih">Polling dan siapa yang memilih</a><a href="#follower-dan-insight">Follower dan insight</a><a href="#penemuan-channel">Penemuan channel</a><a href="#seberapa-jauh-ini-terverifikasi">Seberapa jauh ini terverifikasi</a></nav>
     
-    <article class="prose"><h1 id="newsletter">Newsletter<a class="anchor" href="#newsletter" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="newsletter">Newsletter<a class="anchor" href="#newsletter" aria-label="link">#</a></h1>
 <p>Newsletter adalah channel WhatsApp. JID channel berakhiran <code>@newsletter</code>, dan pesan di dalamnya dialamati dengan <strong>server id</strong> berupa angka, bukan dengan message key.</p>
 <p>Perbedaan itu penting: sebagian besar method moderasi dan analitik di bawah menerima <code>server_id</code>, yang kamu baca dari pesan channel yang masuk — bukan <code>key.id</code> yang biasa dipakai di chat.</p>
 <h2 id="membuat-dan-menyunting">Membuat dan menyunting<a class="anchor" href="#membuat-dan-menyunting" aria-label="link">#</a></h2>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const newsletter = await sock.newsletterCreate(
-  'Elaina Updates',
+  'La-Bail Updates',
   'Channel update resmi'
 )
 
 console.log(newsletter)</code></pre></div>
-<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.newsletterUpdateName('123456789@newsletter', 'Elaina News')
-await sock.newsletterUpdateDescription('123456789@newsletter', 'Update terbaru dari Elaina')
+<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.newsletterUpdateName('123456789@newsletter', 'La-Bail News')
+await sock.newsletterUpdateDescription('123456789@newsletter', 'Update terbaru dari La-Bail')
 await sock.newsletterUpdatePicture('123456789@newsletter', { url: 'https://example.com/channel.jpg' })
 await sock.newsletterRemovePicture('123456789@newsletter')</code></pre></div>
 <h2 id="follow-dan-mute">Follow dan mute<a class="anchor" href="#follow-dan-mute" aria-label="link">#</a></h2>
@@ -116,7 +117,7 @@ const similar = await sock.newsletterSimilar('123456789@newsletter', { limit: 20
   limit: 20
 })
 
-const found = await sock.newsletterDirectorySearch('elaina', { limit: 20 })
+const found = await sock.newsletterDirectorySearch('la-bail', { limit: 20 })
 const preview = await sock.newsletterDirectoryCategories({ categories: ['NEWS'], countryCode: 'ID' })</code></pre></div>
 <p>Nilai <code>view</code>: <code>RECOMMENDED</code>, <code>NEW</code>, <code>POPULAR</code>, <code>FEATURED</code>, <code>TRENDING</code>. Kategori: <code>BUSINESS</code>, <code>ENTERTAINMENT</code>, <code>LIFESTYLE</code>, <code>NEWS</code>, <code>ORGANIZATIONS</code>, <code>PEOPLE</code>, <code>SPORTS</code>, dan <code>SPECIAL_EVENTS</code> sampai <code>SPECIAL_EVENTS_5</code>.</p>
 <h2 id="seberapa-jauh-ini-terverifikasi">Seberapa jauh ini terverifikasi<a class="anchor" href="#seberapa-jauh-ini-terverifikasi" aria-label="link">#</a></h2>

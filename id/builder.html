@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../en/builder.html">EN</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">Di halaman ini</span><a href="#button">Button</a><a href="#list">List</a><a href="#buttonv2">ButtonV2</a><a href="#carousel">Carousel</a><a href="#airich">AIRich</a><a href="#memilih-yang-mana">Memilih yang mana</a><a href="#perbedaan-tampilan">Perbedaan tampilan</a></nav>
     
-    <article class="prose"><h1 id="messagebuilder">MessageBuilder<a class="anchor" href="#messagebuilder" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="messagebuilder">MessageBuilder<a class="anchor" href="#messagebuilder" aria-label="link">#</a></h1>
 <p>MessageBuilder sudah termasuk di dalam paket. Fungsinya membangun tipe pesan interaktif WhatsApp tanpa kamu merakit protobuf-nya sendiri.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import {
   Button,
@@ -58,19 +59,19 @@ const carousel = new MB.Carousel(sock)</code></pre></div>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih salah satu di bawah.')
   .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Buka Website', 'https://example.com')
-  .addCopy('Salin Kode', 'ELAINA2026')
+  .addCopy('Salin Kode', 'LABAIL2026')
 
 await message.send(jid)</code></pre></div>
 <p><code>addReply(teks, id)</code> mengirim balik <code>id</code> ke bot kamu saat ditekan — <code>id</code> itulah yang kamu cocokkan di <code>messages.upsert</code>.</p>
 <h3 id="dengan-header-media">Dengan header media<a class="anchor" href="#dengan-header-media" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const message = new Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/la-bail.jpg')
+  .setTitle('La-Bail')
   .setBody('Pesan interaktif dengan header gambar.')
   .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
@@ -106,7 +107,7 @@ await message.send(jid)</code></pre></div>
 <h2 id="list">List<a class="anchor" href="#list" aria-label="link">#</a></h2>
 <p>List pilihan tunggal adalah <code>Button</code> dengan <code>addSelection</code>, lalu section dan row:</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const list = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Pilih satu menu.')
   .setFooter('La-Bail')
   .addSelection('Buka Menu')
@@ -120,19 +121,25 @@ await list.send(jid)</code></pre></div>
 <p><code>makeRow(header, judul, deskripsi, id)</code> — argumen terakhir adalah id yang dikirim balik ke kamu, sama seperti <code>addReply</code>.</p>
 <p>Row menempel ke section yang dideklarasikan di atasnya, jadi panggil <code>makeSection</code> sebelum row yang menjadi isinya.</p>
 <h2 id="buttonv2">ButtonV2<a class="anchor" href="#buttonv2" aria-label="link">#</a></h2>
-<p><code>ButtonV2</code> adalah builder tombol klasik yang lebih sederhana. Jenis tombolnya lebih sedikit, pengaturannya lebih ringkas.</p>
+<p><code>ButtonV2</code> adalah builder interaktif modern yang dipakai fork ini. Mendukung quick reply, URL, call, copy button, single-select list, header kupon/promo, price tag, location header, dan media header langsung. Export <code>Button</code> lama tetap menjadi alias ke <code>ButtonV2</code> agar kompatibel (<code>ButtonLegacy</code> adalah implementasi native-flow lama).</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('La-Bail')
   .setSubtitle('WhatsApp Bot')
   .setBody('Pilih tindakan.')
   .setFooter('La-Bail')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setThumbnail('https://example.com/la-bail.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
+  .addReply('Tentang', 'about')
+  .addUrl('Website', 'https://example.com')
 
 await message.send(jid)</code></pre></div>
+<p>API tambahan (ekstensi fork pada <code>ButtonV2</code>; semuanya chainable):</p>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>setPriceTag(amount, currency)</code></td><td>header product dengan price tag (harga ditampilkan di WhatsApp)</td></tr><tr><td><code>setCoupon(code)</code> / <code>setCode(code)</code></td><td>header kupon <code>copy_code</code>; <code>limited_time_offer</code> pada <code>messageParamsJson</code> dibuat otomatis jika tidak ada <code>setMessageParamsJson</code> eksplisit</td></tr><tr><td><code>setProduct({ title, description, price, currency, retailerId, code, businessOwnerJid, image })</code></td><td>product header terstruktur</td></tr><tr><td><code>setLocation({ name, address, degreesLatitude, degreesLongitude, jpegThumbnail })</code></td><td>header kartu lokasi</td></tr><tr><td><code>setMessageParamsJson(json)</code></td><td>payload nativeFlow <code>messageParamsJson</code> eksplisit</td></tr><tr><td><code>setRawThumbnail(base64)</code> / <code>setThumbnail(path)</code></td><td>raw/remote thumbnail untuk header</td></tr></tbody></table></div>
+<p>Catatan:</p>
+<ul><li>Jika ada tombol <code>single_select</code>, header product/kupon dinonaktifkan agar list render rapi.</li><li><code>setCode</code>/<code>setCoupon</code> <strong>tidak</strong> memaksa harga; keduanya mengatur teks <code>limited_time_offer</code> dan <code>copy_code</code> otomatis.</li><li>Gunakan <code>setMessageParamsJson({ ... })</code> untuk params custom penuh (menggantikan JSON kupon otomatis).</li><li><code>Button</code> lama tetap alias ke <code>ButtonV2</code> agar plugin/back-compat tidak rusak.</li></ul>
 <h2 id="carousel">Carousel<a class="anchor" href="#carousel" aria-label="link">#</a></h2>
 <p>Carousel adalah beberapa kartu yang bisa digeser. Bangun tiap kartu dengan <code>Button.toCard()</code>, lalu serahkan ke <code>Carousel</code>.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { Button, Carousel } from '@nixzzy/la-bail'
@@ -151,7 +158,7 @@ const card2 = await new Button(sock)
 
 const carousel = new Carousel(sock)
   .setBody('Pilih salah satu kartu di bawah.')
-  .setFooter('Elaina Carousel')
+  .setFooter('La-Bail Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)</code></pre></div>
@@ -162,10 +169,10 @@ await carousel.send(jid)</code></pre></div>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Dibuat dengan AIRich')
   .addText('Halo! Ini respons kaya.')
-  .addCode('javascript', `console.log('Hello Elaina')`)
+  .addCode('javascript', `console.log('Hello La-Bail')`)
 
 await rich.send(jid)</code></pre></div>
 <p>Blok tampil sesuai urutan kamu menambahkannya, jadi urutan pemanggilan itulah tata letaknya.</p>

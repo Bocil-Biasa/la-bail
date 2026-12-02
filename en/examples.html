@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/examples.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">On this page</span><a href="#a-command-bot">A command bot</a><a href="#pairing-by-code">Pairing by code</a><a href="#an-interactive-menu">An interactive menu</a><a href="#posting-to-a-channel">Posting to a channel</a><a href="#downloading-incoming-media">Downloading incoming media</a><a href="#keeping-the-session-safe">Keeping the session safe</a></nav>
     
-    <article class="prose"><h1 id="examples">Examples<a class="anchor" href="#examples" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="examples">Examples<a class="anchor" href="#examples" aria-label="link">#</a></h1>
 <p>Complete programs, not fragments. Each one runs as written once you have <code>@nixzzy/la-bail</code> installed and <code>&quot;type&quot;: &quot;module&quot;</code> set.</p>
 <h2 id="a-command-bot">A command bot<a class="anchor" href="#a-command-bot" aria-label="link">#</a></h2>
 <p>Reconnects on drop, ignores history sync, and routes text commands.</p>
@@ -151,7 +152,7 @@ sock.ev.on('connection.update', ({ connection }) =&gt; {
 
 async function sendMenu(sock, jid) {
   const menu = new Button(sock)
-    .setTitle('Elaina')
+    .setTitle('La-Bail')
     .setBody('What would you like to do?')
     .setFooter('La-Bail')
     .addReply('Ping', 'menu_ping')
@@ -206,7 +207,7 @@ sock.ev.on('connection.update', async ({ connection }) =&gt; {
 
   console.log('capabilities:', capabilities)
 
-  await sock.sendMessage(CHANNEL, { text: 'Update from Elaina 💜' })
+  await sock.sendMessage(CHANNEL, { text: 'Update from La-Bail 💜' })
 })</code></pre></div>
 <p>Checking capabilities first is worth the extra call. Several channel features are gated per account, and when one is missing the server accepts the request and discards it without an error — so a silent no-op looks exactly like success.</p>
 <h2 id="downloading-incoming-media">Downloading incoming media<a class="anchor" href="#downloading-incoming-media" aria-label="link">#</a></h2>

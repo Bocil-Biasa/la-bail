@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/messages.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">On this page</span><a href="#receiving">Receiving</a><a href="#reading-the-text">Reading the text</a><a href="#addressing-jid-pn-and-lid">Addressing: JID, PN and LID</a><a href="#sending">Sending</a><a href="#replying-and-quoting">Replying and quoting</a><a href="#link-preview-cards">Link preview cards</a><a href="#next">Next</a></nav>
     
-    <article class="prose"><h1 id="messages">Messages<a class="anchor" href="#messages" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="messages">Messages<a class="anchor" href="#messages" aria-label="link">#</a></h1>
 <h2 id="receiving">Receiving<a class="anchor" href="#receiving" aria-label="link">#</a></h2>
 <p>Everything arrives through <code>messages.upsert</code>. The <code>type</code> tells you whether this is a live message or part of a history sync — for a bot you usually want only <code>notify</code>.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>sock.ev.on('messages.upsert', async ({ messages, type }) =&gt; {
@@ -89,18 +90,18 @@ const decoded = jidDecode(jid)</code></pre></div>
 <h2 id="sending">Sending<a class="anchor" href="#sending" aria-label="link">#</a></h2>
 <h3 id="text">Text<a class="anchor" href="#text" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.sendMessage(jid, {
-  text: 'Hello from Elaina 💜'
+  text: 'Hello from La-Bail 💜'
 })</code></pre></div>
 <h3 id="image">Image<a class="anchor" href="#image" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.sendMessage(jid, {
   image: { url: 'https://example.com/image.jpg' },
-  caption: 'Elaina Image'
+  caption: 'La-Bail Image'
 })</code></pre></div>
 <p>Media accepts <code>{ url }</code> for a remote file or a local path, and also a <code>Buffer</code> and a stream.</p>
 <h3 id="video">Video<a class="anchor" href="#video" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.sendMessage(jid, {
   video: { url: 'https://example.com/video.mp4' },
-  caption: 'Elaina Video'
+  caption: 'La-Bail Video'
 })</code></pre></div>
 <h3 id="document">Document<a class="anchor" href="#document" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.sendMessage(jid, {
@@ -153,7 +154,7 @@ const decoded = jidDecode(jid)</code></pre></div>
       title: 'La-Bail',
       body: 'Modern WhatsApp Multi-Device library',
       mediaType: 1,
-      thumbnailUrl: 'https://example.com/elaina.jpg',
+      thumbnailUrl: 'https://example.com/la-bail.jpg',
       sourceUrl: 'https://www.npmjs.com/package/@nixzzy/la-bail',
       renderLargerThumbnail: true,
       showAdAttribution: false

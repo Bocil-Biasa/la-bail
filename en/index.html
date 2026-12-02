@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/index.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,7 @@
   <main id="content">
     
     <section class="hero">
-      <span class="eyebrow">💜 v1.4.8 · WhatsApp Multi-Device for Node.js</span>
+      <span class="eyebrow">💜 v1.4.12 · WhatsApp Multi-Device for Node.js</span>
       <h1>La-Bail</h1>
       <p class="lead">A modern WhatsApp Multi-Device library for Node.js, with MessageBuilder and channel support built in.</p>
       <div class="hero-cta">
@@ -45,7 +45,10 @@
         <a class="btn btn-ghost" href="https://github.com/Bocil-Biasa/la-bail" rel="noreferrer">GitHub</a>
       </div>
     </section>
-    <article class="prose"><p>A WhatsApp Multi-Device library for Node.js. It speaks the WhatsApp Web protocol directly over a WebSocket — no browser, no Selenium, no headless Chrome.</p>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="la-bail">La-Bail<a class="anchor" href="#la-bail" aria-label="link">#</a></h1>
+<p>✌️ <em>That's La-Peace.</em></p>
+<p>A WhatsApp Multi-Device library for Node.js. It speaks the WhatsApp Web protocol directly over a WebSocket — no browser, no Selenium, no headless Chrome.</p>
 <p>This fork tracks the WhatsApp Web bundle closely: the protobuf schema, the client revision, and the newer message types are kept in step with what the official client actually sends.</p>
 <h2 id="what-comes-with-it">What comes with it<a class="anchor" href="#what-comes-with-it" aria-label="link">#</a></h2>
 <ul><li><strong>MessageBuilder built in.</strong> Buttons, lists, carousels and AIRich responses without installing a second package.</li><li><strong>Channel support.</strong> Create and run newsletters, including polls, questions, insights and admin invites.</li><li><strong>A protobuf schema that stays current.</strong> A daily workflow compares <code>WAProto</code> against the live bundle and applies what is missing.</li><li><strong>LID-aware addressing.</strong> Handles the newer <code>@lid</code> identifiers alongside phone-number JIDs.</li></ul>
@@ -72,7 +75,7 @@ sock.ev.on('messages.upsert', async ({ messages }) =&gt; {
 <p>Parts of this library were reconstructed by reading the WhatsApp Web bundle rather than from an existing implementation. Those parts are documented honestly in <a href="https://github.com/Bocil-Biasa/la-bail/blob/main/EXPERIMENTAL.md">EXPERIMENTAL.md</a>, which labels each feature as <strong>Live</strong> (executed against WhatsApp's servers), <strong>Offline</strong> (verified locally, never sent), or <strong>Derived</strong> (shape taken from the bundle, never run).</p>
 <p>Read that file before shipping anything that depends on the newer channel APIs.</p>
 <h2 id="licence-and-credit">Licence and credit<a class="anchor" href="#licence-and-credit" aria-label="link">#</a></h2>
-<p>La-Bail is an actively maintained WhatsApp Multi-Device library for Node.js, forked from <code>@rexxhayanasi/elaina-baileys</code> which is a fork of <code>WhiskeySockets/Baileys</code>. Upstream notices and MIT license are preserved in <code>LICENSE</code> and <code>NOTICE.md</code>, and developer credits are listed in the repository README.</p>
+<p>La-Bail is an actively maintained WhatsApp Multi-Device library for Node.js, forked from <code>@nixzzy/la-bail</code> which is a fork of <code>WhiskeySockets/Baileys</code>. Upstream notices and MIT license are preserved in <code>LICENSE</code> and <code>NOTICE.md</code>, and developer credits are listed in the repository README.</p>
 <ul><li><a href="../moderation-hooks.md">Moderation metadata hooks</a> — available metadata fields and protocol limitations</li></ul></article>
     <footer class="page-foot">
       <p>La-Bail documentation (forked from La-Bail & WhiskeySockets). Source on <a href="https://github.com/Bocil-Biasa/la-bail" rel="noreferrer">GitHub</a>.</p>

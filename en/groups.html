@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/groups.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -41,7 +41,7 @@
 <p>A group JID ends in <code>@g.us</code>. Participants are addressed by their user JID — which, on recent WhatsApp versions, may be a <code>@lid</code> address rather than a phone-number JID. See <a href="./messages.html#addressing-jid-pn-and-lid">Messages</a> before you assume the format.</p>
 <h2 id="creating-a-group">Creating a group<a class="anchor" href="#creating-a-group" aria-label="link">#</a></h2>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const group = await sock.groupCreate(
-  'Elaina Community',
+  'La-Bail Community',
   [
     '6281234567890@s.whatsapp.net',
     '6289876543210@s.whatsapp.net'
@@ -59,11 +59,11 @@ await sock.groupParticipantsUpdate(groupJid, [userJid], 'demote')</code></pre></
 <p>It takes an array, so batch changes in one call rather than looping.</p>
 <div class="alert alert-note"><span class="alert-label">note</span><p><code>add</code> does not always add. If the user's privacy settings do not allow being added to groups, WhatsApp sends them an invite instead. Check the per-participant status in the response rather than assuming success.</p></div>
 <h2 id="metadata-and-settings">Metadata and settings<a class="anchor" href="#metadata-and-settings" aria-label="link">#</a></h2>
-<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.groupUpdateDescription(groupJid, 'Welcome to Elaina Community 💜')</code></pre></div>
+<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>await sock.groupUpdateDescription(groupJid, 'Welcome to La-Bail Community 💜')</code></pre></div>
 <p>The socket also exposes group metadata, subject updates, settings, invite codes and join-request handling. They are listed in full under <strong>Groups</strong> in the <a href="./api.html#group">API reference</a>.</p>
 <h2 id="communities">Communities<a class="anchor" href="#communities" aria-label="link">#</a></h2>
 <p>Communities are groups that contain other groups. They have their own set of methods, all prefixed <code>community</code>:</p>
-<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const community = await sock.communityCreate('Elaina Community', 'Description')
+<div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const community = await sock.communityCreate('La-Bail Community', 'Description')
 
 await sock.communityLinkGroup(groupJid, parentCommunityJid)
 await sock.communityUnlinkGroup(groupJid, parentCommunityJid)

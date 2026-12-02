@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/getting-started.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">On this page</span><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#import">Import</a><a href="#a-connection-that-survives-restarts">A connection that survives restarts</a><a href="#pairing-with-a-code">Pairing with a code</a><a href="#where-the-session-lives">Where the session lives</a><a href="#next">Next</a></nav>
     
-    <article class="prose"><h1 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="getting-started">Getting started<a class="anchor" href="#getting-started" aria-label="link">#</a></h1>
 <h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="link">#</a></h2>
 <ul><li>Node.js <strong>22 or newer</strong> (24 recommended)</li><li>npm</li><li>A WhatsApp account to pair with</li></ul>
 <div class="code-block"><span class="code-lang">bash</span><button class="copy" type="button" data-copy>copy</button><pre><code>node -v</code></pre></div>
@@ -118,7 +119,7 @@ if (!state.creds.registered) {
 <h3 id="a-custom-code">A custom code<a class="anchor" href="#a-custom-code" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const code = await sock.requestPairingCode(
   '6281234567890',
-  'ELAINA01'
+  'LABAIL01'
 )
 
 console.log(code)</code></pre></div>

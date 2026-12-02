@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../en/sessions.html">EN</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">Di halaman ini</span><a href="#multi-berkas-bawaan">Multi-berkas (bawaan)</a><a href="#satu-berkas">Satu berkas</a><a href="#sqlite">SQLite</a><a href="#postgresql-mysql-mongodb-redis">PostgreSQL, MySQL, MongoDB, Redis</a><a href="#nekodb">NekoDB</a><a href="#menyimpan-kunci-signal-di-cache">Menyimpan kunci Signal di cache</a><a href="#menyimpan-chat-dan-pesan">Menyimpan chat dan pesan</a><a href="#selanjutnya">Selanjutnya</a></nav>
     
-    <article class="prose"><h1 id="penyimpanan-sesi">Penyimpanan Sesi<a class="anchor" href="#penyimpanan-sesi" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="penyimpanan-sesi">Penyimpanan Sesi<a class="anchor" href="#penyimpanan-sesi" aria-label="link">#</a></h1>
 <p>Auth state menyimpan kredensial dan kunci Signal kamu. Kehilangannya berarti pairing ulang; membocorkannya berarti orang lain bisa memakai akunmu. Paket ini membawa beberapa backend sekaligus, dan semuanya mengembalikan bentuk <code>{ state, saveCreds }</code> yang sama.</p>
 <p>Mana pun yang kamu pilih, sambungkan <code>saveCreds</code> ke event <code>creds.update</code>. Kalau tidak, tidak ada yang tersimpan:</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>sock.ev.on('creds.update', saveCreds)</code></pre></div>
@@ -51,7 +52,8 @@ const { state, saveCreds } = await useMultiFileAuthState('./session')</code></pr
 <p>Semuanya dalam satu berkas JSON. Lebih mudah dibackup atau dipindah antar host, tapi melambat begitu kumpulan kuncinya membesar karena seluruh berkas ditulis ulang setiap ada perubahan.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { useSingleFileAuthState } from '@nixzzy/la-bail'
 
-const { state, saveCreds } = await useSingleFileAuthState('./session.json')</code></pre></div>
+const { state, saveCreds, close } = await useSingleFileAuthState('./session.json')</code></pre></div>
+<p><code>saveCreds()</code> menunggu kredensial benar-benar tertulis. Panggil <code>await close()</code> saat mematikan bot agar perubahan Signal key yang masih menunggu debounce ikut disimpan.</p>
 <h2 id="sqlite">SQLite<a class="anchor" href="#sqlite" aria-label="link">#</a></h2>
 <p>Kunci disimpan di database sungguhan, jadi pembacaan bersamaan dan kumpulan kunci besar tetap cepat. Butuh <code>better-sqlite3</code> v11, v12, atau v13.</p>
 <div class="code-block"><span class="code-lang">bash</span><button class="copy" type="button" data-copy>copy</button><pre><code>npm i better-sqlite3</code></pre></div>
@@ -107,7 +109,7 @@ const { state, saveCreds } = await usePostgresAuthState({ pool, session: 'sales-
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { useNekoDBAuth } from '@nixzzy/la-bail'
 
 const { state, saveCreds } = await useNekoDBAuth(db)</code></pre></div>
-<p>Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke <code>baileys_elaina_auth</code>. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:</p>
+<p>Argumen pertama harus instance NekoDB yang sudah tersambung; koleksinya default ke <code>baileys_la-bail_auth</code>. Beri argumen kedua untuk menyimpan beberapa sesi dalam satu database:</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const { state, saveCreds } = await useNekoDBAuth(db, 'my_sessions')</code></pre></div>
 <h2 id="menyimpan-kunci-signal-di-cache">Menyimpan kunci Signal di cache<a class="anchor" href="#menyimpan-kunci-signal-di-cache" aria-label="link">#</a></h2>
 <p>Setiap backend membaca kunci dari disk atau database pada tiap dekripsi. Membungkus penyimpanan kunci dengan cache menghilangkan perjalanan itu:</p>

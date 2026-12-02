@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../id/builder.html">ID</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">On this page</span><a href="#button">Button</a><a href="#lists">Lists</a><a href="#buttonv2">ButtonV2</a><a href="#carousel">Carousel</a><a href="#airich">AIRich</a><a href="#choosing-one">Choosing one</a><a href="#rendering-differences">Rendering differences</a></nav>
     
-    <article class="prose"><h1 id="messagebuilder">MessageBuilder<a class="anchor" href="#messagebuilder" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="messagebuilder">MessageBuilder<a class="anchor" href="#messagebuilder" aria-label="link">#</a></h1>
 <p>MessageBuilder is included in the package. It builds WhatsApp's interactive message types without you assembling the protobuf by hand.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import {
   Button,
@@ -58,19 +59,19 @@ const carousel = new MB.Carousel(sock)</code></pre></div>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { Button } from '@nixzzy/la-bail'
 
 const message = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Choose an option below.')
   .setFooter('@nixzzy/la-bail')
   .addReply('Ping', 'ping')
   .addUrl('Open Website', 'https://example.com')
-  .addCopy('Copy Code', 'ELAINA2026')
+  .addCopy('Copy Code', 'LABAIL2026')
 
 await message.send(jid)</code></pre></div>
 <p><code>addReply(text, id)</code> sends <code>id</code> back to your bot when tapped — that <code>id</code> is what you match on in <code>messages.upsert</code>.</p>
 <h3 id="with-a-media-header">With a media header<a class="anchor" href="#with-a-media-header" aria-label="link">#</a></h3>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const message = new Button(sock)
-  .setImage('https://example.com/elaina.jpg')
-  .setTitle('Elaina')
+  .setImage('https://example.com/la-bail.jpg')
+  .setTitle('La-Bail')
   .setBody('Interactive message with image header.')
   .setFooter('Powered by La-Bail')
   .addReply('Menu', 'menu')
@@ -106,7 +107,7 @@ await message.send(jid)</code></pre></div>
 <h2 id="lists">Lists<a class="anchor" href="#lists" aria-label="link">#</a></h2>
 <p>A single-select list is a <code>Button</code> with <code>addSelection</code>, then sections and rows:</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>const list = new Button(sock)
-  .setTitle('Elaina Menu')
+  .setTitle('La-Bail Menu')
   .setBody('Select one menu.')
   .setFooter('La-Bail')
   .addSelection('Open Menu')
@@ -120,19 +121,25 @@ await list.send(jid)</code></pre></div>
 <p><code>makeRow(header, title, description, id)</code> — the last argument is the id delivered back to you, the same as <code>addReply</code>.</p>
 <p>Rows attach to the section declared above them, so call <code>makeSection</code> before the rows that belong to it.</p>
 <h2 id="buttonv2">ButtonV2<a class="anchor" href="#buttonv2" aria-label="link">#</a></h2>
-<p><code>ButtonV2</code> is the simpler classic button builder. Fewer button types, less to configure.</p>
+<p><code>ButtonV2</code> is the modern interactive builder used by this fork. It supports quick replies, URLs, calls, copy buttons, single-select lists, coupon/promo headers, price tags, location headers, and direct media headers. The legacy <code>Button</code> export remains as an alias to <code>ButtonV2</code> for compatibility (<code>ButtonLegacy</code> is the old native-flow implementation).</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { ButtonV2 } from '@nixzzy/la-bail'
 
 const message = new ButtonV2(sock)
-  .setTitle('Elaina')
+  .setTitle('La-Bail')
   .setSubtitle('WhatsApp Bot')
   .setBody('Choose an action.')
   .setFooter('La-Bail')
-  .setThumbnail('https://example.com/elaina.jpg')
+  .setThumbnail('https://example.com/la-bail.jpg')
   .addButton('Menu', 'menu')
   .addButton('Ping', 'ping')
+  .addReply('About', 'about')
+  .addUrl('Website', 'https://example.com')
 
 await message.send(jid)</code></pre></div>
+<p>Extended API (fork extensions on <code>ButtonV2</code>; all chainable):</p>
+<div class="table-scroll"><table><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code>setPriceTag(amount, currency)</code></td><td>product header with a price tag (price shown in WhatsApp)</td></tr><tr><td><code>setCoupon(code)</code> / <code>setCode(code)</code></td><td>coupon header carrying <code>copy_code</code>; <code>limited_time_offer</code> messageParamsJson is emitted automatically when no explicit <code>setMessageParamsJson</code> is provided</td></tr><tr><td><code>setProduct({ title, description, price, currency, retailerId, code, businessOwnerJid, image })</code></td><td>structured product header with price/coupon info</td></tr><tr><td><code>setLocation({ name, address, degreesLatitude, degreesLongitude, jpegThumbnail })</code></td><td>location header card</td></tr><tr><td><code>setMessageParamsJson(json)</code></td><td>explicit nativeFlow <code>messageParamsJson</code> payload</td></tr><tr><td><code>setRawThumbnail(base64)</code> / <code>setThumbnail(path)</code></td><td>raw or remote thumbnail for headers</td></tr></tbody></table></div>
+<p>Notes:</p>
+<ul><li>When a <code>single_select</code> list is present, the product/coupon header is suppressed so the list renders cleanly.</li><li><code>setCode</code>/<code>setCoupon</code> do <strong>not</strong> force a price; they set <code>limited_time_offer</code> text and <code>copy_code</code> automatically.</li><li>Use <code>setMessageParamsJson({ ... })</code> to pass fully custom params (overrides any automatic coupon JSON).</li><li><code>list_omp_skills</code>/<code>read_omp_skill</code> in the MCP server are unaffected; these are WhatsApp message headers.</li></ul>
 <h2 id="carousel">Carousel<a class="anchor" href="#carousel" aria-label="link">#</a></h2>
 <p>A carousel is several cards you can swipe. Build each card with <code>Button.toCard()</code>, then hand them to <code>Carousel</code>.</p>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { Button, Carousel } from '@nixzzy/la-bail'
@@ -151,7 +158,7 @@ const card2 = await new Button(sock)
 
 const carousel = new Carousel(sock)
   .setBody('Choose one of the cards below.')
-  .setFooter('Elaina Carousel')
+  .setFooter('La-Bail Carousel')
   .addCard([card1, card2])
 
 await carousel.send(jid)</code></pre></div>
@@ -162,10 +169,10 @@ await carousel.send(jid)</code></pre></div>
 <div class="code-block"><span class="code-lang">js</span><button class="copy" type="button" data-copy>copy</button><pre><code>import { AIRich } from '@nixzzy/la-bail'
 
 const rich = new AIRich(sock)
-  .setTitle('Elaina AI')
+  .setTitle('La-Bail AI')
   .setFooter('Generated with AIRich')
   .addText('Hello! This is a rich response.')
-  .addCode('javascript', `console.log('Hello Elaina')`)
+  .addCode('javascript', `console.log('Hello La-Bail')`)
 
 await rich.send(jid)</code></pre></div>
 <p>Blocks render in the order you add them, so the call order is the layout.</p>

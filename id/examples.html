@@ -19,7 +19,7 @@
 <header class="topbar">
   <button class="menu-toggle" type="button" aria-label="Menu" data-menu>☰</button>
   <a class="brand" href="./index.html"><span class="brand-mark">💜</span><span>La-Bail</span></a>
-  <span class="version">v1.4.8</span>
+  <span class="version">v1.4.12</span>
   <div class="topbar-actions">
     <a class="lang" href="../en/examples.html">EN</a>
     <button class="theme" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -37,7 +37,8 @@
   <main id="content">
     <nav class="toc"><span class="toc-title">Di halaman ini</span><a href="#bot-perintah">Bot perintah</a><a href="#pairing-dengan-kode">Pairing dengan kode</a><a href="#menu-interaktif">Menu interaktif</a><a href="#memposting-ke-channel">Memposting ke channel</a><a href="#mengunduh-media-masuk">Mengunduh media masuk</a><a href="#menjaga-sesi-tetap-aman">Menjaga sesi tetap aman</a></nav>
     
-    <article class="prose"><h1 id="contoh">Contoh<a class="anchor" href="#contoh" aria-label="link">#</a></h1>
+    <article class="prose"><p>&lt;!-- La-Bail (LecyMD fork) Customized &amp; maintained by Nixzzy / Bocil-Biasa. Forked from WhiskeySockets/Baileys. Maintained by Nixzzy / Bocil-Biasa. --&gt;</p>
+<h1 id="contoh">Contoh<a class="anchor" href="#contoh" aria-label="link">#</a></h1>
 <p>Program lengkap, bukan potongan. Semuanya bisa langsung dijalankan setelah <code>@nixzzy/la-bail</code> terpasang dan <code>&quot;type&quot;: &quot;module&quot;</code> diset.</p>
 <h2 id="bot-perintah">Bot perintah<a class="anchor" href="#bot-perintah" aria-label="link">#</a></h2>
 <p>Menyambung ulang saat putus, mengabaikan sinkronisasi riwayat, dan merutekan perintah teks.</p>
@@ -151,7 +152,7 @@ sock.ev.on('connection.update', ({ connection }) =&gt; {
 
 async function sendMenu(sock, jid) {
   const menu = new Button(sock)
-    .setTitle('Elaina')
+    .setTitle('La-Bail')
     .setBody('Mau melakukan apa?')
     .setFooter('La-Bail')
     .addReply('Ping', 'menu_ping')
@@ -206,7 +207,7 @@ sock.ev.on('connection.update', async ({ connection }) =&gt; {
 
   console.log('capabilities:', capabilities)
 
-  await sock.sendMessage(CHANNEL, { text: 'Update dari Elaina 💜' })
+  await sock.sendMessage(CHANNEL, { text: 'Update dari La-Bail 💜' })
 })</code></pre></div>
 <p>Mengecek capabilities dulu setimpal dengan satu panggilan tambahan. Beberapa fitur channel dibatasi per akun, dan ketika salah satunya tidak ada, server menerima request lalu membuangnya tanpa error — jadi kegagalan diam-diam terlihat persis seperti keberhasilan.</p>
 <h2 id="mengunduh-media-masuk">Mengunduh media masuk<a class="anchor" href="#mengunduh-media-masuk" aria-label="link">#</a></h2>
